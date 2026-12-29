@@ -13,6 +13,7 @@ import time
 import coach
 import codex_sync
 import sample_review
+from storage_paths import is_store
 
 TTL = 30 * 60
 MAX_REPLY = 1024 * 1024
@@ -42,13 +43,20 @@ def prepare(store, root, files, english):
     def quote(value):
         return "'" + str(value).replace("'","''") + "'"
 
-    python = r".\backend\.venv\Scripts\python.exe"
-    if not (root/python).is_file() and (root/"desktop/dist/runtime/Scripts/python.exe").is_file():
-        python = r".\desktop\dist\runtime\Scripts\python.exe"
-    cmd = (f"& '{python}' -B -E -s -X utf8 backend/sample_review.py sample "
-           "--desktop-snapshot " + batch["snapshot"])
+    store_app = is_store(root)
+    if store_app:
+        command = f"& {quote(root/'AHP.exe')} --ahp-cli sample-review"
+    else:
+        python = r".\backend\.venv\Scripts\python.exe"
+        if not (root/python).is_file() and (root/"desktop/dist/runtime/Scripts/python.exe").is_file():
+            python = r".\desktop\dist\runtime\Scripts\python.exe"
+        command = f"& '{python}' -B -E -s -X utf8 backend/sample_review.py"
+    cmd = command + " sample --desktop-snapshot " + batch["snapshot"]
     if files:
         cmd += " --chatgpt " + " ".join(map(quote,files))
+    if store_app:
+        # Capture the GUI executable's stdout and wait even in interactive PowerShell.
+        cmd += " | Out-String -Stream"
     schema = json.dumps(dict(review=key,total=total,votes=[],skipped=[]),separators=(",",":"))
     if english:
         task = ("Review my AHP sample. AHP will save the labels and update both reports itself. "

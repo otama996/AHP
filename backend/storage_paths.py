@@ -4,14 +4,15 @@ from pathlib import Path
 import re
 
 
+def is_store(root: Path) -> bool:
+    return (root / "AppxManifest.xml").is_file() and (root / "config/store-family.txt").is_file()
+
+
 def writable_root(root: Path) -> Path:
-    # The embedded Python can also be invoked outside the packaged process by
-    # Codex. Both entry points need the same stable package family and scope.
-    manifest = root / "AppxManifest.xml"
-    marker = root / "config/store-family.txt"
-    if not manifest.is_file() or not marker.is_file():
+    # The desktop and CLI must share the stable package family across updates.
+    if not is_store(root):
         return root
-    family = marker.read_text(encoding="ascii").strip()
+    family = (root / "config/store-family.txt").read_text(encoding="ascii").strip()
     local = Path(os.environ["LOCALAPPDATA"])
     if not local.is_absolute() or not re.fullmatch(r"[a-zA-Z0-9.-]{3,50}_[a-z0-9]{13}", family):
         raise ValueError("Invalid Store package data path")

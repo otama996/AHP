@@ -16,6 +16,7 @@ import model_stats
 import desktop_review
 from sample_review import strict_json
 import card_summary
+from storage_paths import writable_root
 
 
 SETTINGS = frozenset({
@@ -29,6 +30,8 @@ SETTINGS = frozenset({
 
 def dispatch(state, action, body=None):
     if body is None:
+        if action == "data-folder":
+            return str(writable_root(main.ROOT) / "data")
         if action == "summary":
             return state.read_summary(True)
         if action == "check":

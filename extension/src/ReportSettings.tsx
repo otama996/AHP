@@ -4,7 +4,7 @@ import type {Model,Send} from './Coach'
 import {signed} from './Reports'
 import {GlobalAccess,HistoryPanel} from './GlobalAccess'
 import {SiteAccess} from './SiteAccess'
-import {desktop} from './desktop'
+import {desktop,desktopRequest} from './desktop'
 import {ProjectFolder} from './DesktopReview'
 import {Appearance} from './Appearance'
 import './companion.css'
@@ -13,6 +13,7 @@ type Settings=Pick<Model,'enabled'|'hub'|'share'|'fieldwork'|'companion'>
 
 export function ReportSettings(){
   const [model,update]=useState<Settings>()
+  const [dataFolder,setDataFolder]=useState('')
   const [busy,lock]=useState(false)
   const [failed,warn]=useState(false)
   const pending=useRef(false)
@@ -33,6 +34,9 @@ export function ReportSettings(){
     }finally{pending.current=false;lock(false)}
   },[])
   useEffect(()=>{
+    if(desktop)void desktopRequest('data-folder').then(async r=>{
+      if(r.ok)setDataFolder(await r.json())
+    }).catch(()=>setDataFolder(''))
     const bus=new BroadcastChannel('ahp-local-coach')
     channel.current=bus
     const refresh=()=>{if(!document.hidden)void send('view')}
@@ -45,8 +49,9 @@ export function ReportSettings(){
   return <div className="reportSettings">
     <Appearance/>
     {desktop?<article><h2>{tr("桌面版工作目录","Desktop workspace")}</h2>
-      <p>{tr("在「我的评分」复制指令即可发给 Codex。复核模型表现时可使用下方目录。记录保存在目录下的 data 文件夹。关闭桌面窗口会停止本应用的后台同步。","Copy a request from My score for Codex. Use this folder for model reviews. Records are stored in the data subfolder. Closing this window stops desktop sync.")}</p>
+      <p>{tr("在「我的评分」复制指令即可发给 Codex。复核模型表现时可使用下方目录。关闭桌面窗口会停止本应用的后台同步。","Copy a request from My score for Codex. Use this folder for model reviews. Closing this window stops desktop sync.")}</p>
       <ProjectFolder/>
+      {dataFolder&&<><h3>{tr("本机记录目录","Local data folder")}</h3><div className="desktopCopy"><code>{dataFolder}</code></div></>}
     </article>:<SiteAccess revokeOnly/>}
     <fieldset disabled={busy}>
       {failed&&<p role="alert">{tr("暂时无法确认设置，请检查服务后重新读取。","Check the local service and reload your settings.")}</p>}

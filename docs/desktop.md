@@ -60,14 +60,19 @@ node desktop\smoke.mjs
 在 [Microsoft Store 开发者门户](https://storedeveloper.microsoft.com/)完成注册，在合作伙伴中心为 MSIX 产品保留名称。按产品标识页填写 Identity Name、Identity Publisher、保留的应用名称、Publisher Display Name 和包系列名称。传入 `--family` 后脚本会核对 Windows 根据标识计算的系列名称。提交新版本时递增商店包版本，末段保留 0。
 
 ~~~powershell
-.\backend\.venv\Scripts\python.exe -B desktop\store.py --name $Name --publisher $Publisher --display $DisplayName --developer $PublisherDisplayName --family $PackageFamilyName --version 1.0.0.0
+.\backend\.venv\Scripts\python.exe -B desktop\store.py --name $Name --publisher $Publisher --display $DisplayName --developer $PublisherDisplayName --family $PackageFamilyName --version 1.0.1.0
 ~~~
 
 正式打包使用已生成的前端资源和许可清单，在 `desktop\.tools\store-target` 重新编译桌面程序，映射本机项目路径，不覆盖原 EXE 或安装包。脚本生成 `desktop\dist\store` 下的未签名包，不会自动上传。商店版在 `%LOCALAPPDATA%\Packages\<包系列名>\LocalState\data` 保存数据库，包升级后仍使用相同系列名。提交前在干净的 Windows 环境实测安装、升级、WebView2、Python 子进程和外部 Codex 命令。申报 runFullTrust 用于运行桌面窗口、内置 Python 后台及用户主动授权的本地数据处理。按实际功能填写隐私声明、素材、评级和审核说明。详情见[微软检查表](https://learn.microsoft.com/windows/apps/publish/store-readiness-checklist)。
 
-退出 AHP 后，在项目根目录运行 `node desktop/smoke.mjs --store 1.0.0.0`。版本号应与本次打包一致。测试使用 MakeAppx 解包，核对包内 EXE 后在临时用户目录用虚构数据运行 WebView2 和内置后端，在 `desktop/.tools` 保存 `store-*.png`。该测试无法验证真实 MSIX 部署、应用包身份、系统权限和商店更新。
+退出 AHP 后，在项目根目录运行 `node desktop/smoke.mjs --store 1.0.1.0 --native-save`。版本号应与本次打包一致。测试使用 MakeAppx 解包，核对包内 EXE 后在临时用户目录用虚构数据运行 WebView2 和内置后端，在 `desktop/.tools` 保存 `store-*.png`。该测试无法验证真实 MSIX 部署、应用包身份、系统权限和商店更新。
+
+### WindowsApps 安装验证
+
+从 0.2.6 起，Microsoft Store 版通过注册的 `AHP.exe --ahp-cli` 运行内置脚本，支持 `sample-review`、`model-review`、`report`、`github` 和 `context-mcp`。桌面窗口开启时可以同时运行。更新后请重新复制评分和名片指令，手动配置的 MCP 也要核对路径。设置页分别显示程序目录与记录目录。
+
+本地开发验证可在构建送审包后执行 `python -B desktop/store.py --local-test --version 1.0.1.0`。生成的 LOCALTEST 包沿用送审包的程序文件，使用独立测试标识。仅限在授权的 Windows 11 测试机上按[微软未签名包测试说明](https://learn.microsoft.com/windows/msix/package/unsigned-package)临时安装。不要上传 LOCALTEST 包。关闭 AHP，运行 `node desktop/smoke.mjs --installed-test --native-save`。该测试需要 Windows PowerShell 5.1 和 PowerShell 7，使用隔离的用户目录、虚构对话、模拟复核回复和模拟 GitHub 接口。校验文件选择、两种 PowerShell 的取样结果、周月报与名片导出、MCP 授权撤销和重启持久性。测试结束后卸载本次安装的 AHP.LocalStoreTest。正式商店签名和原版本升级仍需用商店下发的包验证。
 
 ## 云端构建检查
 
 在 backend 执行 uv sync --frozen 后，在 extension 执行 npm ci 和 npm run test:entries。此命令同时编译 MV3 与 desktop/dist/ui，以临时 FastAPI、回环共享服务、DOM 和 Tauri 测试替身检查入口。后端 test_desktop_host.py 另将安装源码复制至临时目录，导入其依赖并确认不含测试、密钥和数据。Windows 上仍需按本文执行原生构建和 smoke.mjs，包括切换主题、语言并进入模型榜。DOM 不能覆盖 WebView2 布局、浏览器权限和安装器。
-

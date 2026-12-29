@@ -17,10 +17,13 @@ export function seed(dir,python){
   exportFixture(dir)
   const sample=cli('sample')
   assert.equal(sample.total,15)
+  return cli('publish',JSON.stringify({snapshot:sample.snapshot,total:sample.total,votes:fixtureVotes(sample)})).score
+}
+
+export function fixtureVotes(sample){
   // Fixed fixture votes test rendering and persistence, not the accuracy of a review.
   const labels=['抽象思维','问题解决','知识迁移','情绪表达','同理行为','沟通方式','知识广度','知识深度','跨领域关联',
     '金融知识','风险认知','投资决策知识','因果推理','论证结构','批判性思维','决策风格','行为模式','宜人性相关行为']
-  const votes=sample.items.flatMap(([id])=>labels.flatMap((k,i)=>id<=15-i%3?
+  return sample.items.flatMap(([id])=>labels.flatMap((k,i)=>id<=15-i%3?
     [[id,k,id<=[1,4,2,6,0,3][Math.floor(i/3)]?'反例':'支持']]:[]))
-  return cli('publish',JSON.stringify({snapshot:sample.snapshot,total:sample.total,votes})).score
 }

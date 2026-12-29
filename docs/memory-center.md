@@ -39,7 +39,7 @@ JSON 示例只包含用户选择的三类字段。类型可为 project、decisio
 
 1. 在「连接」勾选允许读取的版本，填写客户端备注，选择 1、24 或 168 小时。一个范围最多保留 16 条授权，过期后可手动撤销清理。每个客户端单独创建，默认只读。仅在明确允许建议时勾选待审提案，单次授权最多 8 次有效尝试。
 2. 使用本机进程级环境变量 AHP_MCP_TOKEN 传递一次性展示的令牌。它是有效期内可复用的访问凭证。不要放在启动参数、聊天、仓库或日志中。如遗失或疑似泄露，立即撤销，不要尝试找回。
-3. 客户端使用 stdio，工作目录为当前 AHP 安装目录。Windows 命令为 `backend/.venv/Scripts/python.exe -B backend/context_mcp.py`，Linux 开发目录用 `backend/.venv/bin/python -B backend/context_mcp.py`。不需要 HTTP 端口。应用不会写入任何 AI 的配置。
+3. 客户端使用 stdio。Windows 桌面版将命令设为「如何启动」中 AHP.exe 的完整路径，参数依次为 `--ahp-cli` 和 `context-mcp`。商店更新后核对路径。开发目录可以运行 `backend/.venv/Scripts/python.exe -B backend/context_mcp.py`，Linux 用 `backend/.venv/bin/python -B backend/context_mcp.py`。不需要 HTTP 端口。应用不会写入任何 AI 的配置。
 4. 进程按行接收 UTF-8 JSON-RPC 2.0，单行上限 8192 字节。依次发送 initialize、notifications/initialized、tools/list、tools/call。示例只展示工具调用，不附令牌。
 
 ```json

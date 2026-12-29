@@ -13,8 +13,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $python = Join-Path $PSScriptRoot 'backend\.venv\Scripts\python.exe'
+$store = (Test-Path -LiteralPath "$PSScriptRoot\AppxManifest.xml" -PathType Leaf) -and
+         (Test-Path -LiteralPath "$PSScriptRoot\config\store-family.txt" -PathType Leaf)
+if ($store -and ($Browser -or $BackendOnly)) { throw 'The Store app only supports local reports.' }
 if (-not $Browser -and -not $BackendOnly) {
-    if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Missing backend. Run .\setup-ahp.ps1 first.' }
+    if (-not $store -and -not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Missing backend. Run .\setup-ahp.ps1 first.' }
     $options = @($Report.ToLowerInvariant(), "--period=$Period")
     if ($Source) { $options += "--source=$($Source.ToLowerInvariant())" }
     if ($Demo) { $options += '--demo' }
@@ -26,7 +29,11 @@ if (-not $Browser -and -not $BackendOnly) {
     $before = [Console]::OutputEncoding
     try {
         [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-        & $python -E -s "$PSScriptRoot\backend\codex_report.py" @options
+        if ($store) {
+            & "$PSScriptRoot\AHP.exe" --ahp-cli report @options | Out-String -Stream
+        } else {
+            & $python -E -s "$PSScriptRoot\backend\codex_report.py" @options
+        }
         $result = $LASTEXITCODE
     } finally { [Console]::OutputEncoding = $before }
     exit $result

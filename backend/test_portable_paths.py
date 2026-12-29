@@ -61,6 +61,25 @@ def test_history_locations(tmp_path, monkeypatch):
     assert codex_sync.local_sources() == [default, custom]
 
 
+def test_store_commands_use_registered_app(tmp_path, monkeypatch):
+    root = tmp_path / "AHP 测试's"
+    (root / "config").mkdir(parents=True)
+    (root / "AppxManifest.xml").touch()
+    (root / "config/store-family.txt").write_text("AHP.LocalPreview_nw72t4457j0xg")
+    monkeypatch.setattr(github_agent, "ROOT", root)
+    monkeypatch.setattr(desktop_review.sample_review, "preview", lambda *_: dict(total=1, snapshot="a"*64))
+    file = tmp_path / "chat's $1 & 2.json"
+    prefix = "& '" + str(root / "AHP.exe").replace("'", "''") + "' --ahp-cli "
+    for english in (True, False):
+        request = desktop_review.prepare(None, root, [file], english).prompt
+        assert prefix + "sample-review sample --desktop-snapshot " + "a"*64 in request
+        assert "chat''s $1 & 2.json' | Out-String -Stream" in request
+        assert "python.exe" not in request
+        for action in ("github_push", "github_pull", "github_history", "github_create"):
+            cmd = SimpleNamespace(action=action, english=english, repo="fixture")
+            assert github_agent.prompt(cmd, "fixture").endswith(prefix + "github fixture | Out-String -Stream")
+
+
 def test_local_tools(tmp_path, monkeypatch):
     cache = runpy.run_path(str(Path(__file__).resolve().parents[1]/"desktop/prepare.py"))["download_cache"]
     for key in ("ProgramFiles","ProgramFiles(x86)","ProgramW6432","AHP_DOWNLOADS"):

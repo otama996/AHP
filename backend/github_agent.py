@@ -16,6 +16,7 @@ import webbrowser
 
 import context_store as notes
 import identity_export
+from storage_paths import is_store
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = "AHP-identity.json"
@@ -35,10 +36,13 @@ class Failure(Exception):
 def prompt(cmd, key):
     def ps(p):
         return "'" + str(p).replace("'","''") + "'"
-    python = ROOT/"backend/.venv/Scripts/python.exe"
-    if not python.is_file():
-        python = ROOT/"desktop/dist/runtime/Scripts/python.exe"
-    command = f"& {ps(python)} -B -E -s -X utf8 {ps(ROOT/'backend/github_agent.py')} {key}"
+    if is_store(ROOT):
+        command = f"& {ps(ROOT/'AHP.exe')} --ahp-cli github {key} | Out-String -Stream"
+    else:
+        python = ROOT/"backend/.venv/Scripts/python.exe"
+        if not python.is_file():
+            python = ROOT/"desktop/dist/runtime/Scripts/python.exe"
+        command = f"& {ps(python)} -B -E -s -X utf8 {ps(ROOT/'backend/github_agent.py')} {key}"
     actions = {
         "github_push":("创建或核对私有仓库，同步我已审核的名片，完整替换当前文件并回读验证",
                        "Create or verify the private repository, replace the card with the reviewed selection and verify it"),
@@ -54,7 +58,7 @@ def prompt(cmd, key):
                 "It expires after 30 minutes. Use only the AHP helper for card operations. "
                 "If need_cli, install official GitHub CLI via winget (GitHub.cli), then retry. "
                 "If need_login, help me register at https://github.com/signup if needed. Let me handle passwords, "
-                "verification, terms and OAuth approval. Run the same command with --login appended, then retry the original. "
+                "verification, terms and OAuth approval. Insert --login immediately after the ticket, before any pipe, then retry the original. "
                 "Tell me before starting that login copies a temporary device code to paste only on github.com/login/device. "
                 "Never read, print or request tokens, codes, clipboard, or card data. Stop on conflict or other failure. "
                 "Report the verified result and repository only.")
@@ -64,7 +68,7 @@ def prompt(cmd, key):
                 "若返回 need_cli，使用 winget 安装官方 GitHub.cli 后重试。"
                 "若返回 need_login，先确认我是否有账号。没有时请打开 https://github.com/signup 协助我注册，"
                 "密码、验证、协议和授权由我本人完成。请先提醒我将自动复制的临时设备码仅粘贴到 github.com/login/device，"
-                "再用同一条命令在末尾追加 --login 启动网页登录。完成授权后重试原命令。"
+                "再在同一条命令的任务码后、管道符前加上 --login 启动网页登录。完成授权后重试原命令。"
                 "不要读取、索取或输出令牌、验证码、剪贴板或名片正文。遇到冲突或其他失败请停止并说明，"
                 "不要绕过检查。只报告核实后的结果和仓库。")
     return f"AHP-GITHUB\n{task}\n{command}"

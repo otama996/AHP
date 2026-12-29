@@ -1,7 +1,13 @@
 #![windows_subsystem = "windows"]
 
 use serde_json::{json, Value};
-use std::{io, path::PathBuf, process::Stdio, time::Duration};
+use std::{
+    io,
+    os::windows::process::CommandExt,
+    path::{Path, PathBuf},
+    process::Stdio,
+    time::Duration,
+};
 use tauri::{Manager, RunEvent, State};
 use tokio::{
     io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
@@ -21,19 +27,53 @@ struct Desktop {
     selected: Mutex<Vec<String>>,
 }
 
+const PYTHON_ARGS: [&str; 6] = ["-E", "-s", "-B", "-u", "-X", "utf8"];
+
+fn runtime(root: &Path) -> PathBuf {
+    let local = root.join("desktop/dist/runtime/Scripts/python.exe");
+    if local.is_file() && root.join("desktop/prepare.py").is_file() {
+        local
+    } else {
+        root.join("backend/.venv/Scripts/python.exe")
+    }
+}
+
+// Only the registered application can reliably launch the private runtime in
+// WindowsApps. Keep the stdio protocol independent of the GUI single instance.
+fn run_cli(root: &Path, mut args: std::env::ArgsOs) -> i32 {
+    let script = match args.next().as_deref().and_then(|s| s.to_str()) {
+        Some("sample-review") => "sample_review.py",
+        Some("model-review") => "model_review.py",
+        Some("report") => "codex_report.py",
+        Some("github") => "github_agent.py",
+        Some("context-mcp") => "context_mcp.py",
+        _ => {
+            eprintln!("Unknown AHP command");
+            return 2;
+        }
+    };
+    match std::process::Command::new(runtime(root))
+        .args(PYTHON_ARGS)
+        .arg(root.join("backend").join(script))
+        .args(args)
+        .current_dir(root)
+        .env_remove("AHP_DATABASE_URL")
+        .creation_flags(0x08000000)
+        .status()
+    {
+        Ok(status) => status.code().unwrap_or(1),
+        Err(err) => {
+            eprintln!("AHP runtime error: {err}");
+            1
+        }
+    }
+}
+
 impl Host {
-    fn start(root: &std::path::Path) -> io::Result<Self> {
+    fn start(root: &Path) -> io::Result<Self> {
         let backend = root.join("backend");
-        // The source checkout keeps its development virtualenv untouched.
-        // The installer uses the path also expected by the Codex report skill.
-        let local = root.join("desktop/dist/runtime/Scripts/python.exe");
-        let runtime = if local.is_file() && root.join("desktop/prepare.py").is_file() {
-            local
-        } else {
-            backend.join(".venv/Scripts/python.exe")
-        };
-        let mut child = Command::new(runtime)
-            .args(["-E", "-s", "-B", "-u", "-X", "utf8"])
+        let mut child = Command::new(runtime(root))
+            .args(PYTHON_ARGS)
             .arg(backend.join("desktop_host.py"))
             .current_dir(backend)
             .env_remove("AHP_DATABASE_URL")
@@ -185,6 +225,10 @@ fn main() {
         .parent()
         .unwrap()
         .to_path_buf();
+    let mut args = std::env::args_os();
+    if args.nth(1).as_deref() == Some(std::ffi::OsStr::new("--ahp-cli")) {
+        std::process::exit(run_cli(&root, args));
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
             if let Some(window) = app.get_webview_window("main") {

@@ -9,8 +9,16 @@ trap { [Console]::Error.WriteLine($_.ScriptStackTrace); break }
 $base = (Resolve-Path -LiteralPath "$PSScriptRoot\.tools").Path
 $dir = (Resolve-Path -LiteralPath $Fixture).Path
 if ((Split-Path -Parent $dir) -ne $base -or
-    (Split-Path -Leaf $dir) -notmatch ' (installer|project)-[a-zA-Z0-9]{6}$' -or
-    (Get-Process -Id $AppId).Path -ne (Join-Path $dir 'AHP.exe')) {
+    (Split-Path -Leaf $dir) -notmatch ' (installer|project|store|installed)-[a-zA-Z0-9]{6}$') {
+    throw 'Unexpected fixture directory'
+}
+$appRoot = $dir
+if ($Matches[1] -eq 'installed') {
+    $pkg = Get-AppxPackage -Name AHP.LocalStoreTest -ErrorAction Stop
+    if ($pkg.PackageFamilyName -ne 'AHP.LocalStoreTest_8se7m3e1t0e3c') { throw 'Wrong test package' }
+    $appRoot = $pkg.InstallLocation
+}
+if ((Get-Process -Id $AppId).Path -ne (Join-Path $appRoot 'AHP.exe')) {
     throw 'Unexpected test process'
 }
 # Resolve native controls only inside this process. No global key presses or clipboard.
@@ -26,6 +34,14 @@ public static class TestSaveDialog {
   [DllImport("user32.dll")] static extern int GetDlgCtrlID(IntPtr hwnd);
   [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hwnd);
   [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr hwnd,StringBuilder name,int size);
+  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd,StringBuilder name,int size);
+  [DllImport("user32.dll")] static extern IntPtr GetDlgItem(IntPtr hwnd,int id);
+  [DllImport("user32.dll")] static extern bool IsWindow(IntPtr hwnd);
+  static string Title(IntPtr h) {
+    var name=new StringBuilder(128);
+    GetWindowText(h,name,name.Capacity);
+    return name.ToString();
+  }
   [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr hwnd,int msg,IntPtr arg,string text);
   [DllImport("user32.dll")] static extern bool PostMessage(IntPtr hwnd,int msg,IntPtr arg,IntPtr data);
   static string Class(IntPtr h) {
@@ -39,6 +55,13 @@ public static class TestSaveDialog {
       int owner;
       GetWindowThreadProcessId(w,out owner);
       if(owner!=pid || !IsWindowVisible(w) || Class(w)!="#32770") return true;
+      var caption=Title(w);
+      if(caption=="Location is not available" || caption=="\u4f4d\u7f6e\u4e0d\u53ef\u7528"){
+        PostMessage(w,0x10,IntPtr.Zero,IntPtr.Zero);
+        return true;
+      }
+      if(GetDlgItem(w,1001)==IntPtr.Zero && id==2 && GetWindow(w,4)!=IntPtr.Zero
+        && caption!="Save As" && caption!="\u53e6\u5b58\u4e3a") return true;
       EnumChildWindows(w,(c,a)=>{
         if(Class(c)==type && GetDlgCtrlID(c)==id && IsWindowVisible(c)) result=c;
         return result==IntPtr.Zero;
@@ -50,24 +73,30 @@ public static class TestSaveDialog {
   [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr hwnd,int cmd);
   [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr hwnd,int flag);
   public static bool Confirm(int pid,IntPtr edit) {
+    if(!IsWindow(edit))return true;
     IntPtr save = GetAncestor(edit,2);
-    bool sent=false;
     EnumWindows((w,a)=>{
       int owner;
       GetWindowThreadProcessId(w,out owner);
       if(owner!=pid || !IsWindowVisible(w) || Class(w)!="#32770" || GetWindow(w,4)!=save) return true;
       // TDM_CLICK_BUTTON for IDYES on the subdialog owned by this test's Save As dialog.
-      sent=PostMessage(w,0x466,new IntPtr(6),IntPtr.Zero);
+      var caption=Title(w);
+      if(caption=="Location is not available" || caption=="\u4f4d\u7f6e\u4e0d\u53ef\u7528"){
+        PostMessage(w,0x10,IntPtr.Zero,IntPtr.Zero);
+        return true;
+      }
+      if(caption!="Confirm Save As" && caption!="\u786e\u8ba4\u53e6\u5b58\u4e3a")return true;
+      PostMessage(w,0x466,new IntPtr(6),IntPtr.Zero);
       return false;
     },IntPtr.Zero);
-    return sent;
+    return !IsWindow(edit);
   }
   public static void Inspect(int pid) {
     EnumWindows((w,a)=>{
       int owner;
       GetWindowThreadProcessId(w,out owner);
       if(owner!=pid || !IsWindowVisible(w)) return true;
-      Console.Error.WriteLine("Window {0} {1} parent {2}",Class(w),w,GetWindow(w,4));
+      Console.Error.WriteLine("Window {0} {1} parent {2} {3}",Class(w),w,GetWindow(w,4),Title(w));
       EnumChildWindows(w,(c,p)=>{
         if(IsWindowVisible(c) && (Class(c)=="Button" || Class(c)=="Edit" || Class(c)=="DirectUIHWND"))
           Console.Error.WriteLine("Control {0} {1}",Class(c),GetDlgCtrlID(c));

@@ -87,7 +87,9 @@ def manifest(path, name, publisher, display, developer, version):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--preview", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true")
+    mode.add_argument("--local-test", action="store_true", help="Separate Windows 11 unsigned test identity")
     parser.add_argument("--name")
     parser.add_argument("--publisher")
     parser.add_argument("--display")
@@ -96,10 +98,13 @@ def main():
     parser.add_argument("--version", default="1.0.0.0")
     args = parser.parse_args()
     fields = (args.name, args.publisher, args.display, args.developer)
-    if args.preview:
+    if args.preview or args.local_test:
         if any(fields) or args.family:
             parser.error("Use preview or actual Partner Center identity, never both")
         fields = ("AHP.LocalPreview", "CN=AHP Local Preview", "AHP Preview", "AHP Local Preview")
+        if args.local_test:
+            fields = ("AHP.LocalStoreTest", "CN=AHP Local Preview, OID.2.25.311729368913984317654407730594956997722=1",
+                      "AHP Local Test", "AHP Local Preview")
     elif not all(fields):
         parser.error("Supply all four Partner Center identity fields or use --preview")
     if not args.version.endswith(".0") or len(args.version.split(".")) != 4:
@@ -107,26 +112,33 @@ def main():
     family = package_family(*fields[:2])
     if args.family and args.family != family:
         parser.error("Package family does not match Partner Center")
-    exe = TAURI / "target/release/AHP.exe" if args.preview else store_release()
     sdk = Path(os.environ["ProgramFiles(x86)"]) / "Windows Kits/10/bin"
     tool = max(sdk.glob("10.*/x64/makeappx.exe"),
                key=lambda p: tuple(map(int, p.parents[1].name.split("."))))
     release = json.loads((TAURI/"tauri.conf.json").read_bytes())["version"]
     out = BASE/"dist"/"store"
     out.mkdir(parents=True, exist_ok=True)
-    label = "PREVIEW" if args.preview else "STORE"
+    label = "PREVIEW" if args.preview else "LOCALTEST" if args.local_test else "STORE"
     target = out/f"AHP-{release}-{label}-{args.version}-x64-unsigned.msix"
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         work = Path(tmp)
         tree = work/"app"
-        (tree/"Assets").mkdir(parents=True)
-        # Rebuild from the allowlist. Never package the checkout or local database.
-        prepare.runtime(tree, work)
-        prepare.sources(tree)
-        shutil.copyfile(exe, tree/"AHP.exe")
-        shutil.copyfile(TAURI/"payload/THIRD-PARTY.txt", tree/"THIRD-PARTY.txt")
-        for logo in LOGOS:
-            shutil.copyfile(TAURI/"icons"/(logo+".png"), tree/"Assets"/(logo+".png"))
+        if args.local_test:
+            # Test the exact payload of the submission even if the linker embeds a timestamp.
+            source = out/f"AHP-{release}-STORE-{args.version}-x64-unsigned.msix"
+            subprocess.run([tool, "unpack", "/p", source, "/d", tree], check=True)
+            if (tree/"AHP.exe").read_bytes() != (BASE/".tools/store-target/release/AHP.exe").read_bytes():
+                raise ValueError("Build the Store package before creating its test copy")
+        else:
+            exe = TAURI / "target/release/AHP.exe" if args.preview else store_release()
+            (tree/"Assets").mkdir(parents=True)
+            # Rebuild from the allowlist. Never package the checkout or local database.
+            prepare.runtime(tree, work)
+            prepare.sources(tree)
+            shutil.copyfile(exe, tree/"AHP.exe")
+            shutil.copyfile(TAURI/"payload/THIRD-PARTY.txt", tree/"THIRD-PARTY.txt")
+            for logo in LOGOS:
+                shutil.copyfile(TAURI/"icons"/(logo+".png"), tree/"Assets"/(logo+".png"))
         (tree/"config/store-family.txt").write_text(family, encoding="ascii")
         manifest(tree/"AppxManifest.xml", *fields, args.version)
         package = work/"temp.msix"

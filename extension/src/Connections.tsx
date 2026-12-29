@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {locale,tr} from './locale'
 import {context,kinds,problem,ref,type Item} from './contextApi'
 import {Selection} from './Identity'
+import {desktop,projectFolder} from './desktop'
 
 type Grant={id:string,label:string,expires:number,propose:boolean,attempts:number,selected:{id:string,rev:number}[]}
 type Event={client:string,stamp:number,action:string,result:string,count:number}
@@ -22,6 +23,8 @@ export function Connections({items}:{items:Item[]}){
   const [busy,lock]=useState(true)
   const [data,set]=useState<Data>()
   const [error,warn]=useState('')
+  const [folder,setFolder]=useState('')
+  useEffect(()=>{if(desktop)void projectFolder().then(setFolder).catch(()=>setFolder(''))},[])
   async function run(action:string,fields:object={}){
     lock(true);show('');reveal(false);warn('')
     try{
@@ -60,7 +63,7 @@ export function Connections({items}:{items:Item[]}){
       </div>}
       <details><summary>{tr('如何启动','How to launch')}</summary>
         <p>{tr('在可信客户端配置本机 stdio 启动命令。仅向该进程传入环境变量 AHP_MCP_TOKEN，退出或撤销即可停止共享。不会自动注册。','Configure a local stdio command in a trusted client. Provide AHP_MCP_TOKEN only to that process. Stop it or revoke access to end sharing. No automatic registration.')}</p>
-        <code>backend/.venv/Scripts/python.exe -B backend/context_mcp.py</code>
+        <code>{desktop?(folder?'"'+folder+'\\AHP.exe"':'AHP.exe')+' --ahp-cli context-mcp':'backend/.venv/Scripts/python.exe -B backend/context_mcp.py'}</code>
       </details>
     </article>
     {error&&<p role="alert">{error}</p>}
