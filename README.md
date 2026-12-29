@@ -2,6 +2,10 @@
 
 **Windows 10 (19041+) / 11 · x64 · 0.2.5**
 
+**[直接下载 EXE · 0.2.5](https://github.com/otama996/AHP/releases/download/v0.2.5/AHP_0.2.5_x64-setup.exe)** · [版本说明与历史下载](https://github.com/otama996/AHP/releases)
+
+GitHub 独立安装包未签名，Windows 可能提示未知发布者。独立版和商店版分别保存本机记录。
+
 **[下载微软签名的安装器 / Download Microsoft-signed installer](https://get.microsoft.com/installer/download/9NW6ML0K9FF2)** · [Microsoft Store](https://apps.microsoft.com/detail/9NW6ML0K9FF2)
 
 此在线安装器由 Microsoft Corporation 签名，运行时会从 Microsoft Store 下载 AHP。安装需要联网。
@@ -27,6 +31,10 @@ AHP 帮你回顾自己如何与 AI 协作。点开六维图中的「逻辑表现
 截图使用虚构示例数据。AI 可能误判，评分仅供个人复盘。请勿公开提交聊天原文、数据库或凭证。
 
 ## English
+
+[Download the Windows x64 EXE (0.2.5)](https://github.com/otama996/AHP/releases/download/v0.2.5/AHP_0.2.5_x64-setup.exe) · [Release notes and downloads](https://github.com/otama996/AHP/releases)
+
+The standalone installer is unsigned. Windows may show an unknown publisher warning. The standalone and Store editions keep separate local records.
 
 [Download the Microsoft-signed web installer](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) or [view AHP in Microsoft Store](https://apps.microsoft.com/detail/9NW6ML0K9FF2). The installer needs an internet connection to get AHP from the Store.
 
