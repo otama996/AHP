@@ -1,0 +1,10 @@
+.first20.comp15{background:linear-gradient(110deg,#f6fbf9,#fff);border-color:#b7dad2;overflow-wrap:anywhere}
+.first20 a{color:#08685e;font-size:14px;font-weight:650;margin-right:10px}
+.first20 small{display:block;line-height:1.65;margin-top:6px}
+.scope20{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.coach6 .scope20 label{display:flex;align-items:center;gap:12px;min-width:0;font-size:14px;white-space:nowrap}
+.scope20 select{display:block;min-width:0;max-width:300px;padding:8px 12px;border:1px solid #b2ceca;border-radius:8px;color:#164843;background:white;text-overflow:ellipsis}
+.path20{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:6px;font-size:13px;color:#556c72;margin:14px 0}
+.path20 li{border-top:4px solid #dfe8e6;padding-top:7px}
+.path20 .lit20{border-color:#008879;color:#125950;font-weight:650}
+@media(max-width:600px){.scope20{display:block}.scope20 select{width:100%}.path20{font-size:12px}.first20.comp15{padding:15px}}

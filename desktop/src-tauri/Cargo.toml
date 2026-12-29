@@ -1,0 +1,23 @@
+[package]
+name = "ahp-desktop"
+version = "0.2.5"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "AHP"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["process", "sync", "io-util", "time"] }
+rfd = { version = "0.17", default-features = false }
+
+[profile.release]
+strip = true
+opt-level = "s"

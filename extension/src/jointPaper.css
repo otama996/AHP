@@ -1,0 +1,42 @@
+@media print{
+  body:has(.jointPaper) header,body:has(.jointPaper) main>:not(.v4),body:has(.jointPaper) .v4>:not(.jointPaper){display:none!important}
+  body:has(.jointPaper) main,body:has(.jointPaper) .v4{margin:0;width:100%}
+  .v4 .jointPaper{display:block;font-family:"Microsoft YaHei",sans-serif;color:#163a40}
+  .paper .front51{border-color:#103c46}
+  .mast51,.paper .front51 h3,.line51>div{display:flex;align-items:center;justify-content:space-between}
+  .mast51{font-size:13px;color:#38706e;letter-spacing:1px}
+  .mast51 b{font-size:17px;color:#0a605a}
+  .paper .front51 h1{font-size:34px;color:#133941;margin:12px 0 15px}
+  .hero51{display:grid;grid-template-columns:1fr 1fr 1fr;background:#103942;color:white;border-radius:14px;padding:22px 0}
+  .hero51>div{padding:0 19px}
+  .hero51>div+div{border-left:1px solid #4c737b}
+  .hero51 span{color:#def3f0;font-size:14px}
+  .hero51 b{font:700 48px/1.42 Arial,"Microsoft YaHei",sans-serif;color:#8bf1d5}
+  .hero51>div:nth-child(2) b{font-size:42px;line-height:68px;color:#b4d9fb}
+  .hero51>div:last-child b{color:#ffda97;letter-spacing:4px}
+  .paper .sourceGrades{grid-template-columns:1.3fr 1fr .9fr 1.6fr .65fr}
+  .paper .sourceGrades>:last-child{text-align:center}
+  .paper .front51 h3{margin:20px 0 2px}
+  .front51 h3 span{color:#527371;font-size:13px;font-weight:400}
+  .coverRadar{display:block;width:100%;max-width:none;height:469px;margin:5px auto}
+  .bottom51{padding:14px 20px;border-left:4px solid #128577;border-radius:8px;background:#eff6f5}
+  .bottom51 b{font-size:17px}
+  .paper .bottom51 p{margin:5px 0}
+  .line51{margin:10px 0;font-size:13px}
+  .line51 span{color:#4a6b6b}
+  .line51 .axisBar{flex:1;margin:9px 16px}
+  .line51>div+div span{min-width:42px}
+  .line51>div+div span:last-child{text-align:right}
+  .paper .quiz51 h2{margin-bottom:6px}
+  .item51{position:relative;border-bottom:1px solid #cee1df;padding:11px 0 10px}
+  .paper .item51 small{font-size:12px}
+  .item51 b{display:block;font-size:14px;margin:3px 0}
+  .paper .item51 p{color:#3b6263;margin:0}
+  .item51 span{position:absolute;right:0;top:11px;font-weight:600;font-size:12px;color:#755022}
+  .paper .dense51 .item51{padding:6px 0}
+  .paper .room51 .item51{padding:18px 0}
+  .paper .room51 .item51 span{top:19px}
+  .paper .room51 .item51 b{font-size:16px;margin:5px 0}
+  .traits51{display:grid;grid-template-columns:repeat(5,1fr);background:#ecf6f5;padding:14px 8px;margin:15px 0;border-radius:10px;text-align:center;font-size:13px}
+  .traits51 b{display:block;color:#007565}
+}

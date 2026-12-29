@@ -1,0 +1,132 @@
+/* Shared dark workspace and score visualizations. Printing uses the light palette. */
+@media screen {
+html[data-theme="dark"]{
+body{
+  --accent:#63ebcb;--panel:#161b24;--edge:#2a3240;--dim:#aab6c8;
+  background:#0e1117;color:#f3f6fb;font-variant-numeric:tabular-nums
+}
+[data-home=true] :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header.coreHeader{background:#12161e;border-color:var(--edge)}
+header.coreHeader b{background:none;padding:0;font-size:21px}
+header.coreHeader b:before{content:"";display:inline-block;width:19px;height:16px;margin-right:8px;transform:skew(-19deg);background:linear-gradient(90deg,var(--accent) 24%,transparent 24% 38%,var(--accent) 38% 62%,transparent 62% 76%,var(--accent) 76%)}
+header.coreHeader a{font-size:14px;color:var(--dim);border-radius:0;font-weight:500}
+header.coreHeader nav{height:100%;align-items:stretch}
+header.coreHeader nav a{display:flex;align-items:center}
+header.coreHeader a:hover{background:#1d2430;color:white}
+header.coreHeader a[aria-current]{background:none;color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+main.core .intro{margin:26px 0 18px}
+main.core h1{font-size:26px}
+main.core em{background:none;color:var(--dim);font-size:13px;padding:0}
+main.core em:before{color:var(--accent);font-size:10px}
+main[data-home=true] :is(.aiScore article,.aiScore .scoreBanner,.aiRefresh,.firstReview,.loading){
+  background:var(--panel);border:1px solid var(--edge);border-radius:14px;color:#f1f5fc
+}
+.aiScore .scoreBanner{display:grid;grid-template-columns:1.4fr .85fr 1fr 1.55fr;align-items:center;padding:22px 28px;gap:22px}
+.aiScore .scoreBanner>div+div{border:0;padding:0}
+.aiScore .overall{display:flex;align-items:center;gap:17px}
+.aiScore .overall svg{width:92px;flex:none;margin:0}
+.aiScore .overall strong{color:var(--accent);font-size:36px;letter-spacing:-1px}
+.aiScore .overall strong:not(:has(small)){font-size:20px;letter-spacing:0}
+.aiScore small,.aiScore .sampleLine,.aiScore p,.core .aiScore details,.core .aiRefresh p,.core .firstReview p{color:var(--dim)}
+.aiScore strong small{font-weight:400;letter-spacing:0}
+.aiScore .scoreBanner select{background:#10151e;color:#e1e8f4;border-color:#364052;color-scheme:dark;height:39px}
+.aiScore .scoreBanner strong.sourceName{font-size:17px;line-height:38px}
+.aiScore .sampleLine{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 2px 22px}
+.core :is(.aiScore,.aiRefresh,.firstReview) a,.core .aiScore summary,.core .aiRefresh>summary{color:var(--accent)}
+.aiScore .grid{align-items:stretch;grid-template-columns:1fr 1.12fr}
+.aiScore article{min-width:0;padding:24px}
+.aiScore h2,.firstReview h2{font-size:17px}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar svg{margin:16px auto 0}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar polygon{stroke:#354357;fill:#1b2431}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar polygon[stroke-width]{fill:#53ebc731;stroke:var(--accent);pointer-events:none}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar line{stroke:var(--accent);pointer-events:none}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar path{stroke:#48586e}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar text{fill:#c6d0df}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar text+text,:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar text[fill="#007568"],.aiScore .metricDetail h2 span{fill:var(--accent);color:var(--accent)}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar circle{fill:var(--accent);stroke:#14232b;stroke-width:2}
+:is(.aiScore,main[data-home=true]>#radar4:not(:has(.method))) .radar circle[r="7"]{stroke:#effffa}
+.core .aiScore .metricDetail nav{display:flex;gap:4px;margin:0 0 20px;border-bottom:1px solid var(--edge)}
+.core .aiScore .metricDetail nav button{background:transparent;color:var(--dim);font-weight:500;border-radius:0;padding:6px 4px 13px;flex:1 0 auto}
+.core .aiScore .metricDetail nav button:hover{color:white}
+.core .aiScore .metricDetail nav button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent);color:var(--accent)}
+.evidenceRows{margin:17px 0;display:grid;gap:13px;font-size:13px}
+.evidenceRows>div{display:grid;align-items:center;grid-template-columns:minmax(6em,1fr) 1.85fr auto;gap:14px}
+.evidenceRows meter{width:100%;height:6px;appearance:none;background:#303b4c;border-radius:8px}
+.evidenceRows meter::-webkit-meter-bar{background:#303b4c;border:0;height:6px}
+.evidenceRows meter::-webkit-meter-optimum-value{background:#75d8c6;border-radius:8px}
+.evidenceRows span:last-child{color:#c4cfe0}
+.core .aiScore details{font-size:13px}
+.core .aiRefresh{padding:12px 22px}
+.core .aiRefresh button,.core .loading button{background:var(--accent);color:#112e2a}
+main[data-home=true]>.sourceInfo:not(.aiRefresh),main[data-home=true]>article,main[data-home=true]>#radar4{color:#18383c}
+main[data-home=true]>article.firstReview{color:#f3f6fb}
+main[data-home=true]>[role=alert]{color:#ffb6ae}
+main[data-home=true]>#radar4:not(:has(.method)){
+  align-items:stretch;
+  article{background:var(--panel);border-color:var(--edge);color:#edf2f9}
+  :is(p,dd){color:var(--dim)}
+  label,nav button{background:#252e3e;color:#c3cee0}
+  nav button:is(:hover,[aria-pressed=true]){background:var(--accent);color:#122f2b}
+  dl>div{border-color:var(--edge)}
+}
+@media(max-width:1000px){
+  .aiScore .scoreBanner{grid-template-columns:1.3fr 1fr;gap:18px}
+  .aiScore .grid{align-items:stretch;grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  header.coreHeader>div{height:auto;flex-wrap:wrap;justify-content:space-between;padding-top:8px}
+  header.coreHeader nav{order:3;width:100%;justify-content:space-between;margin:0}
+  header.coreHeader nav a{padding:10px 2px;font-size:13px}
+  .aiScore .scoreBanner{padding:16px;grid-template-columns:1.8fr 1fr;gap:14px}
+  .aiScore .overall svg{width:52px}
+  .aiScore .overall{gap:9px}
+  .aiScore .overall strong{font-size:25px}
+  .aiScore .scoreBanner>div:nth-child(n+3){grid-column:1/-1}
+  .aiScore article{padding:15px}
+  .core .aiScore .metricDetail nav button{flex-basis:30%;padding:10px 0}
+  .evidenceRows>div{gap:8px;grid-template-columns:6em 1fr auto}
+}
+}
+}
+@media print{.overall svg{display:none}}
+
+/* The two bounded metrics share a baseline with the uncapped point total. */
+main.core[data-home] .aiScore .scoreBanner.scoreSummary {
+  grid-template-columns:1fr 1fr 1fr minmax(255px,1.35fr);
+  gap:20px; align-items:center; font-variant-numeric:tabular-nums;
+}
+main.core .aiScore .scoreSummary>div {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:5px;
+  border:0; padding:0; min-width:0;
+}
+main.core .aiScore .scoreSummary>div:not(.scoreFilters) strong {
+  font-size:clamp(26px,2.7vw,34px); line-height:1.25;
+  color:inherit; letter-spacing:-.025em; overflow-wrap:anywhere;
+}
+main.core .aiScore .scoreSummary .overall strong:has(small) {white-space:nowrap}
+main.core .aiScore .scoreSummary .overall strong:not(:has(small)) {font-size:18px}
+main.core .aiScore .scoreSummary>div.growthTotal strong {font-size:clamp(32px,3.3vw,44px);color:#80f6d9}
+main.core .aiScore .scoreSummary small {font-size:13px;font-weight:400;letter-spacing:0}
+main.core .aiScore .scoreSummary .scoreFilters {gap:6px}
+main.core .aiScore .scoreSummary .scoreFilters select {width:100%;margin:0;height:36px;font-size:13px}
+main.core .aiScore .scoreSummary .scoreFilters strong {font-size:14px;line-height:1.5}
+main.core .aiScore .scoreFilters p {margin:0;color:inherit}
+main.core .aiScore .sampleLine {margin:14px 2px 6px;line-height:1.6;font-size:14px}
+main.core .aiScore details.scoreRules {margin:0 2px 16px;font-size:14px}
+main.core .aiScore .metricPoints {font-size:13px;margin-top:5px}
+main.core .aiPeriod .periodMetrics {font-weight:600;line-height:1.8}
+@media print {
+  main.core .aiScore .scoreSummary>div.growthTotal strong {color:#06534a}
+}
+@media(max-width:1000px){
+  main.core[data-home] .aiScore .scoreBanner.scoreSummary {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  main.core .aiScore .scoreSummary .scoreFilters {grid-column:1/-1;grid-template-columns:1fr auto 1.2fr;align-items:center;gap:12px}
+}
+@media(max-width:680px){
+  main.core[data-home] .aiScore .scoreBanner.scoreSummary {grid-template-columns:1fr 1fr;gap:16px}
+  main.core .aiScore .scoreSummary>div.growthTotal {grid-column:1/-1}
+  main.core .aiScore .scoreSummary>div.credibility {grid-column:auto}
+  main.core .aiScore .scoreSummary .scoreFilters {grid-template-columns:minmax(0,1fr);gap:6px}
+  main.core .aiScore .scoreSummary>div:not(.scoreFilters) strong {font-size:23px}
+  main.core .aiScore .scoreSummary>div.growthTotal strong {font-size:34px}
+}

@@ -1,0 +1,32 @@
+.runtime19{padding:26px 0 40px;overflow-wrap:anywhere}
+.line19{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.runtime19 p{margin:10px 0;line-height:1.7}
+.runtime19 article{margin-bottom:16px}
+.banner19,.stats19{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px}
+.banner19{background:linear-gradient(110deg,#102f3b,#12645c);color:white;padding:22px 12px;margin:12px 0 20px}
+.banner19>div{padding:0 22px}
+.banner19>div+div{border-left:1px solid #ffffff2a}
+.banner19 b{display:block;font-size:21px;margin-top:5px}
+.columns19{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.config19{margin-top:16px}
+.runtime19 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.runtime19 dl>div{padding:8px 0;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.runtime19 dt{font-size:13px;font-weight:400;color:#526569;margin:0}
+.runtime19 dd{font-weight:600;color:#234f51}
+.runtime19 .line19>span{background:#edf4f6;padding:4px 10px;border-radius:10px;font-size:13px}
+.runtime19 .line19>.good19{color:#09654e;background:#dcf4e8}
+.runtime19 .warn19{color:#994918}
+.stats19{background:#ecf5f2;padding:13px 6px;text-align:center;color:#496765;font-size:12px;margin:14px 0;gap:5px}
+.stats19 strong{display:block;font-size:24px;color:#10574d;font-variant-numeric:tabular-nums;margin:0 0 4px}
+.sync19{padding:12px;background:#f4f7f9;border-radius:10px;font-size:13px}
+.sync19 p{margin:5px 0}
+.turn29{border-top:1px solid #dce7e6;margin:16px 0;padding-top:16px}
+.turn29 h3{font-size:16px;margin:0}
+.recovered31{margin:12px 0;padding:14px;border:1px solid #beded5;border-radius:12px;background:#f6fcfa}
+.recovered31 .stats19{margin:10px 0}
+.turn29 .stats19:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.turn29 .gaps29{margin-top:10px;padding:12px;background:#fff7e9;border-left:3px solid #ce9038;border-radius:6px}
+.turn29 .gaps29 p{margin:0 0 6px;color:#764510}
+.sync19 progress{display:block;width:100%;margin:8px 0 0}
+@media(max-width:900px){.columns19{grid-template-columns:1fr;gap:0}.banner19>div{padding:0 10px}}
+@media(max-width:580px){.runtime19 article{padding:15px}.runtime19 h1{font-size:22px}.runtime19 button{padding:10px 12px}.runtime19 dl{grid-template-columns:1fr}.banner19,.stats19{grid-template-columns:1fr 1fr;row-gap:12px}.banner19>div:nth-child(3){border:0}.banner19 b{font-size:17px}.desk8 header>div{gap:7px;font-size:14px}.desk8 header .deskLink{font-size:12px}}

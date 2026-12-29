@@ -1,0 +1,24 @@
+
+.today8 .hero8 .nudge14{max-width:39em;color:#dcf4eb;margin:-8px 0 18px;line-height:1.7;font-size:14px}
+.today8 .optional14{background:white;padding:16px 20px;border:1px solid #d7e5e3;border-radius:14px}
+.trajectory14,.dialogue14{background:#fff;border:1px solid #d4e4e2;border-radius:16px;padding:20px 24px;min-width:0}
+.row14{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row14 h2{margin:0}
+.row14 a,.trajectory14 p,.dialogue14 p{font-size:14px}
+.dialogue14{margin-bottom:18px}
+.dialogue14 select{display:block;margin:8px 0;padding:10px;width:100%;border-radius:9px;border:1px solid #aecbc5;background:white;color:#12423e}
+.trajectory14 details,.dialogue14 details{margin:12px 0}
+.trajectory14 summary,.dialogue14 summary{color:#096558;font-weight:600;cursor:pointer}
+.trajectory14 details .row14,.dialogue14 details .row14{border-top:1px solid #e0ebe8;padding:10px 0;margin-top:8px;font-size:14px}
+.bars14,.measures14{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.trajectory14 .bars14 button{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:end;background:#fff;color:#315c59;padding:6px 0;margin:0;min-width:0;font-size:13px;border:1px solid transparent}
+.trajectory14 .bars14 button:hover,.trajectory14 .bars14 [aria-pressed=true]{background:#ebf8f1;border-color:#7ab9aa}
+.bars14 button span{display:flex;align-items:end;background:#edf2f2;border-radius:5px;width:56%;height:62px;overflow:hidden}
+.bars14 i{background:#71baa2;width:100%;border-radius:5px}
+.bars14 button[aria-pressed=true] i{background:#087465}
+.trajectory14 .bars14 small{font-size:12px;color:#466863}
+.measures14{grid-template-columns:repeat(4,1fr);margin:16px 0;background:#f3f8f6;border-radius:12px;padding:13px 16px}
+.measures14 b{display:block;margin-top:4px;font-size:19px}
+.cue14{padding:10px 14px;margin:10px 0;border-radius:10px;background:#e9f6f1;color:#164941;font-size:14px}
+.cue14 small{display:block;margin-top:4px}
+@media(max-width:790px){.bars14{grid-template-columns:repeat(6,minmax(0,1fr))}.measures14{grid-template-columns:1fr 1fr;gap:12px}.dialogue14,.trajectory14{padding:16px 12px}.bars14 button span{height:42px}}

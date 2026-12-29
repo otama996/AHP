@@ -1,0 +1,29 @@
+.coreHeader[data-desktop=true]{--accent:#63ebcb;--edge:#2a3240;--dim:#aab6c8;color:#f3f6fb}
+.coreHeader[data-desktop=true]~main .aiScore strong.sourceName{font-size:15px;line-height:1.5;text-wrap:balance}
+@media(min-width:1001px){
+  .coreHeader[data-desktop=true]~main .aiScore .scoreBanner{grid-template-columns:1.3fr .74fr 1.22fr 1.35fr}
+}
+.core .desktopCopy{display:flex;align-items:center;gap:20px;justify-content:space-between;background:#f2f6f6;padding:8px 12px 8px 16px;border-radius:8px;margin:9px 0}
+.core .desktopCopy code{font:14px/1.6 Consolas,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;user-select:all}
+.core .desktopCopy button.muted{flex:none;margin:0;padding:8px 12px}
+.core .desktopGuide:not(details){max-width:850px;padding:26px 30px}
+.core .desktopGuide h2{font-size:21px}
+.core .desktopGuide h3{margin:20px 0 6px;font-size:15px}
+.core .desktopGuide p{font-size:14px;line-height:1.85;margin:8px 0;color:#b7c1d0}
+.core .desktopGuide details{margin-top:20px}
+.core .desktopGuide summary{color:var(--accent);font-size:14px}
+.core .desktopGuide .desktopCopy{background:#0e131a}
+.core .desktopGuide .desktopCopy button.muted{background:#233337;color:var(--accent)}
+.core .desktopGuide .desktopCopy button.muted:hover{background:#304748}
+.core .desktopGuide .desktopStart,.core .desktopActions button{display:inline-block;padding:10px 18px;border-radius:8px;font-size:14px;color:#10262a;background:var(--accent);font-weight:600}
+.core .desktopGuide .desktopStart{margin-top:12px}
+.core .desktopGuide .desktopStart:hover,.core .desktopActions button:hover{background:#8af3da;text-decoration:none}
+.core .desktopActions{display:flex;align-items:center;gap:15px;margin-top:20px;color:var(--dim)}
+main[data-home=true] .loading p[role=alert]{color:#ffbfaf;margin-bottom:12px}
+.core .desktopGuide .reviewSources,.core .desktopGuide .reviewReload,.core .desktopActions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+.core .desktopGuide .reviewSources button{border-radius:7px;font-size:14px;padding:9px 14px}
+.core .desktopGuide .reviewSources button[aria-pressed=false]{color:var(--dim);border:1px solid var(--edge);background:none}
+.core .desktopGuide .reviewReload{border-top:1px solid var(--edge);padding-top:16px;margin-bottom:0;font-size:13px;color:var(--dim)}
+.core .desktopGuide .exportPath{overflow-wrap:anywhere}
+.core .desktopGuide .desktopStart,.core .desktopGuide .desktopStart:hover{color:#10262a}
+.core .desktopGuide summary{cursor:pointer}

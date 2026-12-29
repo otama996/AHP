@@ -1,0 +1,39 @@
+.coach6{margin:18px 0;background:#fff;border:1px solid #ccdfdb;border-radius:16px;padding:22px 26px;overflow-wrap:anywhere}
+.coachHead,.lessonHead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.coach6 small,.coach6 summary{color:#13685e}
+.access6 select{display:block;width:100%;max-width:360px;margin:6px 0;padding:8px;border:1px solid #b2ceca;border-radius:7px;color:#164843}
+.coach6 h2,.coach6 h3{margin:6px 0}
+.coach6 fieldset{min-width:0;border:0;border-top:1px solid #d7e5e3;margin:16px 0 0;padding:14px 0 0}
+.coach6 article,.coach6 details,.coach6 p{margin:10px 0}
+.coach6 article,.goal6,.lesson6{padding:16px;border-radius:12px}
+.coach6 fieldset>button,.coach6 button{margin:5px 7px 5px 0}
+.coach6 .muted{background:#e9f2ef;color:#215b58}
+.coach6 button:disabled{opacity:.55}
+.coach6 label{display:block;float:none;background:none;margin:8px 0;padding:0;color:#244b49}
+.coach6 input{display:block;width:100%;border-radius:8px;border:1px solid #b2ceca;background:white;padding:10px;font:inherit;color:inherit}
+.plans6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.goal6,.lesson6{background:#f1f8f6;margin:10px 0}
+.entry6{border-top:1px solid #d3e5e3;padding:10px 0}
+.lesson6 progress{display:block;margin:8px 0 16px;width:100%;accent-color:#0a776f}
+.lesson6 .choice6{display:block;background:#fff;border:1px solid #c3dedb;color:#174641;text-align:left;width:100%;margin:8px 0;white-space:normal}
+.lesson6 .choice6:hover{background:#dcf1eb;border-color:#0a776f}
+@media(max-width:650px){.coach6{padding:14px}.coach6 article,.goal6,.lesson6{padding:12px}.coach6 button{padding:10px}}
+@media print{.coach6{display:none!important}}
+.growth6{margin:0 0 18px;padding:18px 20px;border:1px solid #c9dfda;border-radius:14px;background:linear-gradient(120deg,#f0faf6,#f7fafb)}
+.growthBody6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:center}
+.metrics6{display:flex;flex-wrap:wrap;gap:clamp(16px,4vw,42px);margin-top:12px;font-variant-numeric:tabular-nums}
+.metrics6 strong{font-size:32px;line-height:1.12;color:#123f42}
+.metrics6 strong span{font-size:13px;color:#496769;font-weight:400}
+.trend6{max-width:360px}
+.advice6{background:white;padding:12px 14px;border-left:3px solid #1a8277;border-radius:3px 9px 9px 3px}
+.growth6 .advice6 p,.growth6 .next6 p{margin:3px 0 0}
+.next6{margin:12px 0 0;gap:6px}
+.growth6 .rules6{border-top:1px solid #d1e6e1;padding-top:12px;margin:14px 0 0}
+.evidence6{background:white;border-radius:9px;padding:10px 14px}
+.growth6 summary{cursor:pointer}
+.matrix6 table{border-collapse:collapse;width:100%;margin:12px 0;background:white;font-size:13px}
+.matrix6 th,.matrix6 td{padding:6px 3px;border:1px solid #e4efed;text-align:center}
+.matrix6 th:first-child{width:26%}
+.pass6{color:#07645b;background:#edfaf4}
+.miss6{color:#934723;background:#fff5ed}
+@media(max-width:520px){.growth6{padding:13px}.metrics6 strong{font-size:27px}.metrics6{gap:22px}}

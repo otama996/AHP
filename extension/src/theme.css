@@ -1,0 +1,110 @@
+:root{--accent:#066d61;--dim:#506d6a;--edge:#d4e4e2;--chip:#e2f2ed;--ink:#153d39;--panel:#fff}
+html[data-theme=dark]{color-scheme:dark;--ink:#eff5fc;--chip:#22323b;--field:#10151e;--line:#34404f}
+.coreHeader nav{flex-wrap:wrap}
+.appearance .preferences,.preferences>div,.themeButton,.scopeSwitch,.boardTabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.preferences{margin-top:12px;justify-content:space-between}
+.preferences>div{gap:18px}
+.preferences .themeButton{margin:0;gap:8px}
+.themeButton svg{width:18px;height:18px;margin:0}
+.preferences select{min-width:145px;padding:8px 12px;border:1px solid var(--edge);border-radius:8px;background:var(--panel);color:var(--ink)}
+.boardTabs{border-bottom:1px solid var(--edge);margin:0 0 18px;gap:25px}
+.core .boardTabs a{padding:8px 0 12px;color:var(--dim);font-size:16px}
+.core .boardTabs a[aria-current]{box-shadow:inset 0 -2px var(--accent);color:var(--accent)}
+.scopeSwitch button{padding:9px 15px}
+.scopeSwitch button[aria-pressed=false]{background:transparent;color:var(--dim)}
+.scopeSwitch .muted{margin-left:auto}
+.core .rankLink{display:inline-block;margin-bottom:18px}
+.modelRanking .boardList th:first-child,.modelRanking .boardList td:first-child{width:8%}
+.modelRanking .boardList tr>:last-child{width:auto}
+.modelRanking table{width:100%;text-align:left;border-spacing:0}
+.modelRanking .boardAccess :is(th,td){padding:7px 10px;border-bottom:1px solid var(--edge)}
+.modelRanking .boardAccess details button{margin-top:16px}
+.modelRanking .lessonHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.modelRanking .boardList p{margin:15px 0 0}
+html[lang=en-US] .periodHighlights div{grid-template-columns:8em minmax(0,1fr)}
+html[lang=en-US] .coreHeader a{padding-inline:14px}
+html[lang=en-US] .aiScore .metricDetail nav button{flex:1 0 28%}
+html[lang=en-US] .weekly12 .overview12 th:first-child{width:16%}
+@media(max-width:940px){
+  html[lang=en-US] .coreHeader a{padding-inline:8px;font-size:13px}
+  html[lang=en-US] .coreHeader nav{margin-left:4px}
+  html[lang=en-US] .core .modelReport .scoreBanner{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+  html[lang=en-US] .periodHighlights div{grid-template-columns:1fr}
+  .coreHeader>div{height:auto;min-height:64px}
+}
+@media screen{
+  html[data-theme=dark]{
+    body{background:#0e1117;color:var(--ink)}
+    .core :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .core :is(article,.comp15,.sourceInfo,.scoreBanner,.weekly12 section,.weekly12 .refs12,.loading){
+      background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:14px
+    }
+    .core :is(p,dd,small,footer,.project26,.boardNote,.modelNote,.sourceInfo p,.modelPanel table small,.comp15 p,.refs12>div){color:var(--dim)}
+    .core :is(a,summary,.boardAccess .split b,.modelPanel th[scope=row],.aiPeriod strong,.periodHighlights dt,.advice12 h3){color:var(--accent)}
+    .core :is(button,.desktopStart){background:var(--accent);color:#0c2523}
+    .core button:hover:enabled{background:#91f7de;color:#0c2523}
+    .core :is(button.muted,button[aria-pressed=false],.desktopCopy button.muted,.overview12 p button){background:var(--chip);color:#a1efe0}
+    .core :is(button.erase,button.erase26,.boardButtons .withdraw){background:#4a282c;color:#ffb9b2}
+    .core :is(button.erase,button.erase26,.boardButtons .withdraw):hover{background:#663034;color:#fff}
+    .core :is(input:not([type=checkbox]),select,.desktopCopy,.modelFilters select){color:var(--ink);background:var(--field);border-color:var(--line)}
+    .core :is(label:not(:where(.contextCenter label)),.modelPanel td span,.comp15 .row15>b,.aiMetrics div,.removed26,.confirm26,.isMine,.leaderboard [role=status]){background:var(--chip);color:#beeee5}
+    .core :is(.boardAccess,.reportSettings) label{background:none;color:var(--ink)}
+    .core :is(table th,table td,.project26,.advice12,.refs12>div,dl>div){border-color:var(--edge)}
+    .core :is(thead,.modelPanel tbody tr:hover,.boardList td b:not([data-place="1"],[data-place="2"],[data-place="3"])){
+      background:#202733;color:#c4cfde
+    }
+    .core :is(thead th,.boardList th,.overview12 th){color:#c4cfde}
+    .core :is(.modelPanel .elapsed,.boardList td div>i){background:var(--line)}
+    .core .boardList .isMine i i,.core .modelPanel .elapsed i{background:var(--accent)}
+    .core .scoreBanner :is(strong,.sourceName){color:var(--ink)}
+    .core .scoreBanner>div:first-child strong,.core .aiScore .overall strong{color:var(--accent)}
+    .core .weekly12 .overview12{background:var(--panel)}
+    .core .overview12 :is(p,small){color:var(--dim)}
+    .core .overview12 dd{color:var(--ink)}
+    .core .weekly12 .monthGrid button{background:#202733;color:#c9d6e7}
+    .core .weekly12 .monthGrid button.logged,.core .overview12 td.record12{background:#1d443f;color:#8beed6}
+    .core .weekly12 .monthGrid button:hover:enabled{background:#266256;color:#fff}
+    .core .weekly12 .monthGrid button[aria-pressed=true]{outline-color:var(--accent)}
+    .core [role=alert]{color:#ffb6ae}
+    .core .leaderboard [role=alert]{background:#42252d}
+    .core .metricDetail nav button[aria-pressed=false]{background:transparent;color:var(--dim)}
+    .core .aiScore .metricDetail nav button[aria-pressed=true]{background:transparent;color:var(--accent)}
+    .core .aiScore .metricDetail nav button:hover:enabled{background:#202733;color:white}
+    .core .aiScore .metricDetail nav button{padding-inline:7px}
+    .core .aiScore .aiRefresh button{color:#0c2523}
+  }
+  html[data-theme=light]{
+    .aiScore .overall{display:flex;gap:12px;align-items:center;--accent:#82f4db}
+    .aiScore .overall svg{width:72px;margin:0;flex:none}
+    .aiScore .overall strong:not(:has(small)){font-size:20px}
+    .aiScore .scoreBanner{grid-template-columns:1.3fr .8fr 1.15fr 1.25fr;align-items:center}
+    .aiScore .scoreBanner select{width:100%;margin-top:8px;background:#fff;padding:8px;border-radius:8px}
+    .core .aiScore .scoreBanner strong.sourceName{font-size:16px}
+    .aiScore .sampleLine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .evidenceRows{display:grid;gap:12px;margin:18px 0}
+    .evidenceRows>div{display:grid;align-items:center;gap:12px;grid-template-columns:minmax(6em,1fr) 1.4fr auto;font-size:13px}
+    .evidenceRows meter{width:100%}
+    .core .desktopGuide :is(p,summary){color:var(--dim)}
+    .core .desktopGuide .desktopCopy{background:#f0f5f4}
+    .core .desktopGuide .desktopCopy button.muted{background:#dbede8;color:#145747}
+    .core .desktopGuide .desktopStart,.core .desktopActions button{background:#007668;color:white}
+    .core .desktopGuide .desktopStart:hover,.core .desktopActions button:hover{background:#07574e}
+    .core .loading p[role=alert]{color:#972714}
+    @media(max-width:1040px){.aiScore .scoreBanner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  }
+}
+@media print{html{color-scheme:light}.appearance,.boardTabs,.scopeSwitch,.rankLink{display:none}}
+
+.core .modelRanking .modelScroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.modelRanking .modelFilters{max-width:100%}
+.modelRanking .modelScroll{max-width:100%;overscroll-behavior-inline:contain}
+.modelRanking .boardAccess table{min-width:530px;font-variant-numeric:tabular-nums}
+@media(max-width:660px){
+  .coreHeader>div{display:flex;flex-wrap:wrap;gap:6px}
+  .coreHeader nav{order:3;flex-basis:100%;margin:0;justify-content:space-between}
+  .coreHeader>div>a{margin-left:auto}
+  .modelRanking .modelPanel{padding:14px}
+  .scopeSwitch .muted{margin-left:0}
+}

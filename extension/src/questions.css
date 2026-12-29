@@ -1,0 +1,15 @@
+.joint5 #personal51{margin:16px 0 8px;border:1px solid #b9ded6;padding:10px 16px;border-radius:12px;background:#f6fbfa}
+#personal51 summary{font-size:16px;font-weight:650}
+#personal51 small{color:#506e69}
+#personal51 progress{width:100%;margin-top:12px;accent-color:#00786a}
+#personal51 section{border-bottom:1px solid #d9e8e5;padding:14px 0}
+#personal51 .clear5{margin-top:14px}
+.download51{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px;font-size:13px;color:#476468}
+.summaryMetrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+.summaryMetrics section{border-radius:12px;background:#e8f6f2;padding:16px 20px;color:#075e55}
+.summaryMetrics section+section{background:#eef3f9;color:#2c537b}
+.summaryMetrics span{font-size:15px;font-weight:600}
+.summaryMetrics b{font-size:34px;line-height:1.55;font-variant-numeric:tabular-nums}
+.summaryMetrics p{font-size:13px;color:#405c61}
+@media(max-width:660px){.summaryMetrics{gap:8px}.summaryMetrics section{padding:12px}.summaryMetrics b{font-size:26px}.summaryMetrics span,.summaryMetrics p{font-size:12px}}
+

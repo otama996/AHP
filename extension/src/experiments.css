@@ -1,0 +1,35 @@
+.experiments13,.run13{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.experiments13 section,.experiments13 .privacy13,.weekly12 .picker13{background:white;border:1px solid #d4e4e2;border-radius:16px;padding:20px 24px}
+.picker13:focus{outline:2px solid #148476}
+.experiments13 summary,.picker13 summary{cursor:pointer;font-weight:600}
+.experiments13 details[open]>summary,.picker13[open]>summary{margin-bottom:14px}
+.experiments13 .hero13{background:linear-gradient(115deg,#102f38,#09675c);color:white;border:0;padding:24px 28px}
+.experiments13 .hero13 h2{font-size:24px;margin:10px 0;color:white}
+.experiments13 .hero13 p{font-size:16px;color:#effff6}
+.experiments13 .hero13 small{color:#bee5de}
+.slots13{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:20px 0 16px;text-align:center}
+.slots13>div{border-radius:11px;background:#ffffff13;padding:12px 0}
+.slots13 .yes{background:#c4f0dc;color:#0b453c}
+.slots13 .no,.slots13 .skip{background:#f2f5ef;color:#33474a}
+.slots13 [aria-current]{outline:2px solid #ffd28b;outline-offset:2px}
+.slots13 span{font-size:12px}
+.slots13 b{display:block;margin-top:4px;font-size:14px}
+.foot13{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px}
+.experiments13 .foot13 a{color:#c4f0dc}
+.experiments13 .mark13 button[aria-pressed=true]{opacity:1;background:#08675e;color:white}
+.experiments13 .welcome13 a{color:white}
+.periods13{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.periods13>div{padding:16px;border-radius:11px;background:#f3f7f6}
+.periods13>div+div{background:#e7f6f1}
+.periods13 strong{display:block;font-size:28px;margin:5px 0;font-variant-numeric:tabular-nums}
+.periods13 details,.periods13 details>div{margin-top:10px;padding-top:10px;border-top:1px solid #ccdfdc;font-size:14px}
+.outlook13{margin-top:16px;padding:14px;border-left:4px solid #188675;background:#f6faf9}
+.outlook13 strong{display:block;margin-bottom:8px;font-size:20px;color:#0a6056}
+.welcome13 a{display:inline-block;background:#09675c;color:white;padding:10px 16px;border-radius:10px}
+.experiments13 section>details{margin-top:16px}
+@media(max-width:760px){
+  .experiments13 section,.experiments13 .hero13,.experiments13 .privacy13,.weekly12 .picker13{padding:16px 12px}
+  .slots13{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .periods13{grid-template-columns:minmax(0,1fr)}
+  .weekly12 .advice12>div:last-child{flex-wrap:wrap}
+}

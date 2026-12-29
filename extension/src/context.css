@@ -1,0 +1,73 @@
+.contextCenter,.contextCenter fieldset{display:grid;min-width:0;gap:15px;border:0;margin:0;padding:0}
+.contextCenter article{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.core .contextCenter label{display:block;float:none;padding:0;background:transparent;color:var(--ink);font-size:14px}
+.core .contextCenter :is(input:not([type=checkbox]),select,textarea){
+  width:100%;min-width:0;margin:4px 0 10px;padding:10px;border:1px solid var(--edge);border-radius:8px;
+  font:inherit;background:var(--field,var(--panel));color:var(--ink)
+}
+.noteFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.noteActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.noteActions button{padding:9px 15px}
+.core .noteActions select{width:auto;max-width:100%}
+.core .contextCenter .noteText{color:var(--ink);font-size:16px;white-space:pre-wrap}
+.contextCenter small{color:var(--dim)}
+.contextCenter .noteActions a{margin-left:auto}
+.contextCenter button[aria-pressed=false]{background:var(--chip);color:var(--dim)}
+.contextCenter .erase{background:#8b3330}
+.contextCenter .erase:hover{background:#762622}
+.contextCenter li{margin-bottom:8px}
+@media(max-width:660px){.noteFields{grid-template-columns:1fr;gap:0}}
+@media print{.contextCenter{display:none}}
+
+.core .noteChoices{display:grid;gap:8px;max-height:340px;overflow:auto;padding:4px}
+.core .noteChoices label{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--edge);border-radius:9px;cursor:pointer}
+.core .noteChoices label:has(:checked){background:var(--chip);border-color:var(--accent)}
+.core .contextCenter input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex:none}
+.core .contextCenter textarea{font:13px/1.6 ui-monospace,monospace;resize:vertical}
+
+.newToken{padding:16px;background:var(--chip);border-radius:10px;border:1px solid var(--accent)}
+.contextCenter .auditLog{max-height:280px;margin:0;overflow:auto;font-variant-numeric:tabular-nums}
+.contextCenter details code{display:block;white-space:pre-wrap;margin-top:10px}
+
+.core .contextCenter .cardTabs{gap:8px 22px;border-bottom:1px solid var(--edge);margin-bottom:6px}
+.core .contextCenter .cardTabs button{padding:8px 1px 13px;border-radius:0;font-size:15px}
+html[data-theme] .core .contextCenter .cardTabs button:is([aria-pressed],.muted){background:transparent;color:var(--dim);font-weight:500}
+html[data-theme] .core .contextCenter .cardTabs button:is(:hover:enabled,[aria-pressed=true]){color:var(--accent);background:none}
+.core .contextCenter .cardTabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent)}
+.cardTabs .muted{margin-left:auto}
+.profileCard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.profileCard article{align-content:start;padding:24px 28px}
+.profileCard .lessonHead small,.cardGroup h3 small{color:var(--accent);font-weight:500}
+.core .profileCard article>p{margin:0 0 5px}
+.core .profileCard .lessonHead{min-height:28px}
+.core .profileCard label{font-weight:600}
+.core .profileCard input:not([type=checkbox]){padding:11px 13px;margin:6px 0 0}
+.profileCard input::placeholder,.profileCard textarea::placeholder{color:var(--dim);opacity:.78}
+.profileCard :is(input,textarea):focus{outline:2px solid var(--accent);outline-offset:1px}
+.profileCard button{padding:10px 17px}
+.profileCard :is(.lessonHead,.summaryRow) button{font-size:12px;padding:5px 10px;border-radius:6px}
+.profileCard .cardGroup{padding:13px 0 18px;border-bottom:1px solid var(--edge);max-height:290px;overflow:auto}
+.profileCard article:has(.cardGroup){align-self:stretch}
+.profileCard .cardGroup:has(>p){padding-block:22px 28px}
+.cardGroup h3{font-size:15px;margin:0 0 8px}
+.cardGroup h3 small{margin-left:5px}
+.summaryRow+.summaryRow{margin-top:13px;border-top:1px dashed var(--edge);padding-top:12px}
+.summaryRow small{margin-right:auto}
+.summaryRow .noteActions{margin-top:7px}
+.profileCard fieldset.summaryRequest{margin-top:8px;gap:10px}
+.summaryRequest summary{font-size:13px}
+.summaryRequest details{min-width:0}
+.githubSync .githubTarget{align-items:end}
+.githubTarget label{flex:1 1 200px;min-width:0;max-width:430px}
+.core .githubTarget input:not([type=checkbox]){margin-bottom:0}
+.githubTarget button{min-height:45px}
+.githubSync summary{padding-block:8px}
+.githubSync .remoteCard{display:grid;gap:10px;justify-items:start;padding:15px 18px;background:var(--field,#f4f9f8);border:1px solid var(--edge);border-radius:10px}
+.remoteCard details{width:100%;min-width:0}
+.remoteCard b{color:var(--accent)}
+@media(max-width:800px){
+  .profileCard{grid-template-columns:minmax(0,1fr)}
+  .profileCard article{padding:18px}
+  .core .contextCenter .cardTabs{gap:5px 14px}
+  .core .contextCenter .cardTabs button{font-size:13px;padding-bottom:9px}
+}

@@ -1,0 +1,25 @@
+.anchors{margin-top:18px;overflow-wrap:anywhere}
+.anchors p{margin:6px 0;line-height:1.7}
+.anchors small{display:block;color:#496567;font-size:12px}
+.anchorTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0}
+.anchorTabs button{padding:10px 6px;font-size:14px}
+.anchorTabs button[aria-pressed=false]{color:#285454;background:#eef5f3}
+.anchorTabs button:hover{box-shadow:inset 0 0 0 1px #328f81}
+.distribution{display:grid;grid-template-columns:1fr 1.06fr;gap:26px;align-items:start}
+.distribution>div{min-width:0}.distribution h3{margin:4px 0}
+.anchorBar{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;text-align:left;width:100%;margin:7px 0;padding:11px 14px;background:#f7faf9;color:#244749;border:1px solid #e4edec}
+.anchorBar[aria-pressed=true],.anchorBar:enabled:hover{background:#e6f4f1;border-color:#62a99e}
+.anchorBar:disabled{background:#f8f9f9;color:#627475}
+.anchorBar>i,.anchorBar>small{grid-column:1/-1;font-weight:400}
+.anchorBar i{background:#e2eae8;border-radius:6px;height:5px}
+.anchorBar u{background:#188578;border-radius:6px;display:block;height:100%}
+.anchorBar b{font-weight:600;font-size:12px}
+.anchorRefs{padding:15px 18px 8px;border:1px solid #e4edec;border-radius:12px}
+.anchorQuotes{max-height:320px;overflow:auto;padding-right:6px}
+.anchorQuotes blockquote{margin:10px 0;background:#f6f9f8;font-size:14px}
+.anchorQuotes small:first-child{margin-bottom:6px}
+.anchorQuotes small:last-child{margin-top:5px;color:#147265}
+.coach{margin-top:14px;padding:10px 14px;background:#fff6e3;border-radius:9px;color:#805825}.coach p{color:#705331;margin:3px 0}
+.anchorMethod,.calibration{margin-top:14px;border-top:1px solid #e4edec;padding-top:6px}
+@media(max-width:760px){.anchorTabs{grid-template-columns:repeat(2,1fr)}.distribution{grid-template-columns:1fr;gap:10px}.anchorBar{padding:10px}.anchorRefs{padding:12px 10px}.anchorQuotes{max-height:260px}}
+@media print{.anchorBar{display:grid!important}.anchorQuotes{max-height:none;overflow:visible}.anchors{break-inside:auto}.distribution{display:block}}

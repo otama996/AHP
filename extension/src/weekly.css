@@ -1,0 +1,58 @@
+.weekly12{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-variant-numeric:tabular-nums}
+.weekly12 section,.weekly12 .refs12{background:white;padding:20px 24px;border:1px solid #d4e4e2;border-radius:16px;min-width:0}
+.dates12,.advice12,.refs12>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.weekly12 .dates12 h2{margin:4px 0 0}
+.weekly12 .overview12{background:linear-gradient(120deg,#112f36,#08655b);color:white;border:none;padding:24px 28px}
+.weekly12 .overview12 p,.weekly12 .overview12 small,.counts12 span{color:#c1e5dc}
+.weekly12 .overview12 p{margin:14px 0 0;font-size:13px}
+.periodHighlights{display:grid;gap:12px;margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid #ffffff35}
+.periodHighlights div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;line-height:1.65}
+.periodHighlights dt{font-weight:600;color:#b1f6da}
+.periodHighlights dd{margin:0}
+.counts12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.weekly12 .counts12 strong{display:block;color:white;font-size:34px;margin:6px 0 0;line-height:1.2}
+.counts12 span{font-size:15px;font-weight:500}
+.weekly12 table{width:100%;table-layout:fixed;text-align:center;font-size:14px}
+.overview12 table{border-spacing:4px}
+.overview12 th{font-weight:500;color:#d2ece7}
+.overview12 td{border-radius:6px;background:#ffffff0c;padding:5px 0}
+.overview12 .record12{background:#c4f0dc;color:#0b453c;font-weight:bold}
+.advice12,.refs12>div{padding-top:14px;margin-top:14px;border-top:1px solid #deebe7}
+.advice12>div:first-child{flex:1 1 330px}
+.advice12>div:last-child{display:flex;flex-direction:column;gap:5px;text-align:center}
+.weekly12 .advice12 h3{margin:0;color:#106559;font-size:16px}
+.weekly12 .advice12 p{margin:5px 0}
+.pair12{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.weekly12 select{max-width:100%;display:block;margin:6px 0;padding:9px;border-radius:8px;color:#143b39;background:white;border:1px solid #b2ceca}
+:is(.compare12,.recap12){border-collapse:collapse;margin-top:14px}
+:is(.compare12,.recap12) td,:is(.compare12,.recap12) th{padding:10px 4px;border-bottom:1px solid #deebe7}
+:is(.compare12,.recap12) th:first-child{text-align:left}
+:is(.compare12,.recap12) thead{color:#126157;background:#edf7f4}
+.refs12{scroll-margin-top:16px}
+.refs12:focus{outline:2px solid #16887a}
+.refs12 summary{cursor:pointer;font-weight:600}
+.refs12[open] summary{margin-bottom:10px}
+.refs12>div{font-size:14px;justify-content:start}
+.refs12 small{margin-left:auto}
+@media(max-width:780px){
+  .periodHighlights div{grid-template-columns:1fr;gap:2px;font-size:14px}
+  .pair12{grid-template-columns:minmax(0,1fr)}
+  .weekly12 section,.weekly12 .overview12,.weekly12 .refs12{padding:16px 12px}
+  .counts12{grid-template-columns:1fr 1fr}
+  .weekly12 table{font-size:12px}
+  .overview12 table{border-spacing:2px}
+  .overview12 th:first-child{width:54px}
+  .advice12>div:last-child{flex-direction:row;align-items:center}
+  :is(.compare12,.recap12) td,:is(.compare12,.recap12) th{padding:8px 2px}
+}
+@media(max-width:430px){.weekly12 .overview12 table{font-size:11px}.overview12 th:first-child{width:46px}}
+.periodSwitch{display:inline-flex;gap:3px;background:#e2eeeb;padding:4px;border-radius:12px;margin-bottom:16px}
+.desk8 .periodSwitch a{padding:8px 22px;border-radius:9px;font-size:15px}
+.periodSwitch a[aria-current]{background:#fff;box-shadow:0 1px 4px #173f3826}
+.monthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.weekly12 .monthGrid button{display:flex;justify-content:space-between;align-items:center;background:#ffffff10;color:#cfe5e4;font-size:13px;min-width:0;margin:0;padding:12px;border-radius:8px;font-variant-numeric:tabular-nums}
+.weekly12 .monthGrid button.logged{background:#c4f0dc;color:#0b453c}
+.weekly12 .monthGrid button[aria-pressed=true]{outline:2px solid #f4c779;outline-offset:1px}
+.weekly12 .monthGrid b{font-size:16px}
+.weekly12 .overview12 p button{background:#def5eb;color:#075541;padding:6px 12px}
+@media(max-width:700px){.weekly12 .monthGrid button{flex-direction:column;padding:6px 0}.monthGrid{gap:4px}.monthGrid small{font-size:11px}}

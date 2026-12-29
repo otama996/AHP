@@ -1,0 +1,14 @@
+{
+  "name": "ahp-board-local",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ratelimits": [
+    {"name":"READ_LIMIT","namespace_id":"615031","simple":{"limit":120,"period":60}},
+    {"name":"WRITE_LIMIT","namespace_id":"615032","simple":{"limit":30,"period":60}}
+  ],
+  "d1_databases": [
+    {"binding": "DB", "database_name": "ahp-board-local", "database_id": "00000000-0000-0000-0000-000000000000"}
+  ]
+}

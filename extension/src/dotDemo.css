@@ -1,0 +1,7 @@
+.dot37 {overflow-wrap:anywhere;min-width:0}
+.dot37 label {display:grid;gap:6px;margin:14px 0 6px}
+.dot37 select,.dot37 input {width:min(100%,370px);min-width:0;padding:10px;border:1px solid #93b6ae;background:#fff;border-radius:8px;color:#173d45;font:inherit;box-sizing:border-box}
+.dot37 code {font:14px/1.65 monospace;user-select:all;color:#075a55}
+.dot37 details {padding:10px 0;border-block-start:1px solid #d2e1de;margin:10px 0}
+.dot37 [role=status].cardP {background:#fff8eb;border-left-color:#bd771b;color:#573909}
+.dot37 small {color:#43665e}

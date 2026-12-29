@@ -1,0 +1,13 @@
+.v4 .clarify{border:1px solid #9accc2;border-top:4px solid #168674;background:#fcfffe}
+.qTitle,.qActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qTitle{justify-content:space-between}
+.clarify section{margin-top:15px}
+.clarify .qOptions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.clarify .ghost,.qOptions button[aria-pressed=false]{background:#edf4f2;color:#215853}
+.clarify .ghost:hover,.qOptions button[aria-pressed=false]:hover{box-shadow:inset 0 0 0 1px #268c7b}
+.clarify button{padding:10px 16px;white-space:normal;text-align:left}
+.clarify textarea{display:block;width:100%;min-height:78px;padding:12px 14px;font:inherit;color:inherit;border-radius:10px;resize:vertical;border:1px solid #adcbc7;box-sizing:border-box;margin-bottom:14px}
+.clarify .qActions+p{font-size:12px;margin:10px 0 0}
+.qResult{background:#eff7f5;padding:15px 18px;border-radius:10px}
+.qResult .answerText{white-space:pre-wrap;overflow-wrap:anywhere}.qResult p{margin-bottom:0}
+@media print{.v4 .clarify{display:none!important}}

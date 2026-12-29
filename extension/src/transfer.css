@@ -1,0 +1,19 @@
+.coach6 .apply10,.coach6 .transfer10{padding:16px 20px;background:white;border-radius:14px;border:1px solid #cfe3df;margin:16px 0}
+.apply10 summary,.transfer10>summary{font-weight:650;font-size:16px;cursor:pointer}
+.apply10 select{width:100%;padding:10px;border:1px solid #b2ceca;border-radius:8px;background:white;color:#18383c;display:block;font:inherit;margin:4px 0}
+.action10{padding:14px 16px;margin:12px 0;background:#e8f5f0;border-left:3px solid #177b68;border-radius:4px 10px 10px 4px}
+.action10 a{color:#006658}
+.transfer10>label{max-width:350px}
+.metrics10{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics10>div{padding:14px;background:#eff6f3;border-radius:10px;font-size:12px;color:#4d6869}
+.metrics10>div:first-child{background:linear-gradient(125deg,#12373c,#09675d);color:#d4ede6}
+.metrics10>div:first-child small,.metrics10>div:first-child strong{color:#fff}
+.metrics10 strong{font-size:23px;margin:6px 0;color:#103f3b}
+.match10{border-top:1px solid #dce9e5;padding-top:10px;margin-top:16px}
+.transfer10 .match10 caption{font-size:15px;font-weight:600;color:#193f40}
+.transfer10 .match10 td{font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+  .coach6 .apply10,.coach6 .transfer10{padding:12px}
+  .metrics10{grid-template-columns:1fr}
+  .transfer10 .match10 td,.transfer10 .match10 th{padding:6px 3px;font-size:12px}
+}

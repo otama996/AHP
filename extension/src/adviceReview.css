@@ -1,0 +1,23 @@
+.review18 select{display:block;width:min(100%,430px);margin-top:6px;color:#174740;background:#fff;border:1px solid #b5d1c9;border-radius:8px;padding:9px}
+.review18 blockquote{margin:15px 0;padding:13px 16px;background:#f0f6fa;border-left:4px solid #4b829c;color:#234969}
+.direct18{margin:20px 0;background:#ebf6ef;padding:14px 18px;border-radius:10px}
+.steps28{margin-top:14px;padding:16px;border-radius:10px;color:#174740;background:#fff;border:1px solid #cce2dc}
+.steps28 h3{font-size:16px;margin:0}
+.steps28 dl{font-size:14px;margin:12px 0}
+.steps28 dl>div{display:grid;grid-template-columns:7.2em minmax(0,1fr);align-items:center;gap:6px;padding:6px 0;border-top:1px solid #e4eeeb}
+.steps28 dd{display:flex;gap:5px;flex-wrap:wrap;margin:0;color:#617571}
+.steps28 a{display:inline-block;background:#e2f2ec;color:#075d51;border-radius:6px;padding:3px 8px;margin:0 2px;font-size:13px}
+.steps28 .final28{background:#f6f8ee;padding:8px 12px;color:#545a2b;border-radius:7px}
+@media(max-width:480px){.steps28{padding:12px}.steps28 dl>div{grid-template-columns:6.3em minmax(0,1fr)}}
+.ref18{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:14px;margin:6px 0}
+.evidence18{padding:8px 0;border-top:1px solid #dae5e1}
+.grid18,.metric18{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:center;gap:12px;font-size:14px}
+.grid18{background:#f7f9fa;padding:14px;border-radius:12px;font-variant-numeric:tabular-nums}
+.metric18{grid-column:1/-1;border-top:1px solid #d4e1df;padding-top:10px}
+.count18{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
+.count18 span{color:#50696b;font-size:12px}
+.count18 div{background:#dce7e5;border-radius:4px;height:6px;width:100%;overflow:hidden}
+.count18 i{display:block;background:#457891;height:100%}
+.metric18 .count18:nth-child(3) i{background:#1c806f}
+.review18 .note18{color:#715129;background:#fdf6ea;padding:12px;border-radius:8px}
+@media(max-width:580px){.grid18,.metric18{font-size:12px;gap:6px;grid-template-columns:1.15fr 1fr 1fr 1fr}.grid18{padding:9px}.review18 select{min-width:0;max-width:100%}}

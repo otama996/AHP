@@ -1,0 +1,63 @@
+.deskLink,.desk8 a{color:#08675e;text-decoration:none;font-weight:600}
+.deskLink{font-size:14px;white-space:nowrap}
+.deskLink:hover,.desk8 a:hover{text-decoration:underline}
+.desk8 [hidden]{display:none!important}
+.desk8 .coach6:not(.layout8){max-width:640px;margin:10vh auto;padding:32px}
+.desk8 .coach6 fieldset{margin:0;padding:0;border:none}
+.desk8 .layout8{display:grid;grid-template-columns:204px minmax(0,1fr);gap:30px;background:none;border:none;padding:0;margin:30px 0}
+.layout8 nav{display:flex;flex-direction:column;align-self:start;position:sticky;top:24px;margin:0;gap:5px}
+.layout8 nav a{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;color:#496668}
+.layout8 nav a:hover{background:#e6efed;text-decoration:none}
+.layout8 nav [aria-current]{color:#005f54;background:#d9eee7}
+.layout8 nav details{margin:5px 0;min-width:0}
+.layout8 nav summary{padding:10px 12px;cursor:pointer;color:#496668;font-weight:600;font-size:14px}
+.layout8 nav details a{font-size:14px;font-weight:500}
+.layout8 nav summary span{float:right}
+@media(max-width:930px){.layout8 nav details>div{display:flex;flex-wrap:wrap}.layout8 nav details{width:100%;margin:0}.layout8 nav summary{padding:7px}}
+.layout8 nav svg{width:19px;height:19px;margin:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.layout8 nav span{font-size:12px;font-weight:600;margin-left:auto;color:#9b4f11;font-variant-numeric:tabular-nums}
+.bar8{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.bar8 h1{font-size:26px;outline:none}
+.desk8 .bar8 button{background:white;margin:0;border:1px solid #d2e1de;padding:8px 14px}
+.layout8 .task6:focus{outline:2px solid #158171;outline-offset:2px}
+.today8{display:grid;gap:16px}
+.hero8{border-radius:18px;padding:26px 30px;background:repeating-radial-gradient(circle at 88% 100%,transparent 0 16px,#b1ffde20 17px,transparent 18px 25px),linear-gradient(110deg,#103338,#0b675d);color:white;isolation:isolate;position:relative}
+.hero8:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#103338 0%,#0d4d49 45%,transparent 86%);z-index:-1}
+.today8 .hero8 small{color:#a8e2d3}
+.today8 .hero8 h2{font-size:24px;max-width:80%;margin:6px 0 20px;line-height:1.45}
+.hero8 a{display:inline-block;background:#c6f1d7;color:#0d423d;border-radius:9px;padding:9px 16px}
+.meters8,.lower8{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.lower8{grid-template-columns:minmax(0,2fr) minmax(245px,1fr)}
+.meters8>a,.lower8>div{padding:18px 21px;border:1px solid #dbe6e4;border-radius:14px;background:#fff}
+.meters8>a{font-size:13px;color:#597073;font-weight:400}
+.meters8>a:hover{border-color:#5f9e8f;text-decoration:none}
+.today8 strong{font-size:30px;color:#103e3d;margin:6px 0;font-variant-numeric:tabular-nums}
+.meters8 i{font:normal 13px system-ui;color:#657b79}
+.lower8 h3{font-size:16px;margin:0 0 12px}
+.queue8 a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #edf1f1}
+.queue8 a span{font-size:12px}
+.queue8 a span:first-child{background:#eff5f3;color:#496967;border-radius:5px;padding:3px 7px}
+.queue8 a b{color:#244441}
+.portrait8>div{display:flex;gap:30px;color:#57706f;font-size:13px}
+.portrait8 strong{font-size:22px}
+.portrait8 a{font-size:13px}
+@media(min-width:931px){.layout8 nav{max-height:calc(100vh - 42px);overflow-y:auto}}
+@media(max-width:930px){
+  .desk8 .layout8{grid-template-columns:minmax(0,1fr);gap:15px;margin:18px 0}
+  .layout8 nav{position:static;flex-direction:row;flex-wrap:wrap;gap:3px}
+  .layout8 nav a{gap:6px;padding:8px;font-size:13px}
+  .layout8 nav a:last-child{margin:0}
+}
+@media(max-width:660px){
+  .deskLink{margin-left:auto;font-size:13px}
+  header:has(.deskLink) em,.layout8 nav svg{display:none}
+  .desk8 .coach6:not(.layout8){padding:18px;margin:20px 0}
+  .hero8{padding:20px}.today8 .hero8 h2{font-size:20px;max-width:100%}
+  .meters8,.lower8{gap:8px}.lower8{grid-template-columns:100%}
+  .meters8>a{padding:12px 8px;font-size:11px}
+  .meters8 small,.meters8 i{font-size:11px}.meters8 strong{font-size:22px}
+  .queue8 a{grid-template-columns:1fr auto;gap:6px}
+  .queue8 a b{grid-column:1/-1;grid-row:1}
+  .queue8 a span{justify-self:start}
+}
+@media print{.deskLink,.desk8{display:none!important}}

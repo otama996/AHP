@@ -1,0 +1,83 @@
+.coreHeader nav{display:flex;gap:4px;margin:0 auto 0 22px}
+.coreHeader a,.core a{font-weight:600;color:#13695f;text-decoration:none}
+.coreHeader a{font-size:15px;white-space:nowrap;padding:9px 20px;border-radius:10px;color:#4b6869}
+.coreHeader a:hover,.coreHeader [aria-current]{color:#075c51;background:#e1f2ec}
+.core a:hover{text-decoration:underline}
+.core{padding-bottom:44px}
+#pageTitle:focus{outline:none}
+.core .loading{width:100%}
+.aiScore,.core .aiPeriod{margin-bottom:16px}
+.aiScore article nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.aiScore article nav button[aria-pressed=false]{background:#e9f4f1;color:#285e55}
+.aiScore article nav button{padding:9px 12px}
+.aiScore details{margin-top:14px;color:#345d58;line-height:1.7}
+.aiScore summary{cursor:pointer}
+.aiScore .scoreBanner select{max-width:100%}
+.core .aiPeriod p{color:#345d58}
+.core .aiPeriod small{color:#456867}
+.core .aiMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:14px 0}
+.core .aiMetrics div{border-radius:10px;padding:12px 14px;background:#f0f7f5;color:#375854}
+.core .aiMetrics strong{display:block;font-size:20px;color:#075c51;margin:4px 0}
+.core .aiRefresh{margin-bottom:22px}
+.core .aiScore .sourceName{font-size:21px;line-height:1.45}
+.aiScore .sampleLine{margin:14px 0 0;color:#345d58}
+.core .aiScore .scoreBanner>div{min-width:0}
+.core .muted{color:#15584f;background:#e4f1ef}
+.core .muted:enabled:hover{background:#d3e9e6}
+.core button:disabled{opacity:.6;cursor:default}
+.core .localProfile{padding:18px 22px;border:1px solid #dce8e6}
+.previewOptions{margin-top:-8px}
+.previewOptions .localProfile{margin-top:6px}
+.scoreBanner{display:grid;gap:20px;grid-template-columns:1.2fr 1fr 1fr 1.45fr;padding:24px 28px;margin-top:18px;border-radius:16px;color:#fff;background:linear-gradient(115deg,#102f38,#08655b)}
+.scoreBanner>div+div{padding-left:20px;border-left:1px solid #ffffff30}
+.scoreBanner strong{font-variant-numeric:tabular-nums;font-size:31px}
+.scoreBanner select{color:#154b49;min-width:0}
+.scoreBanner p{color:#d5eae6;grid-column:1/-1}
+.scoreHistory,.sourceInfo{margin-top:18px}
+.scoreHistory svg{max-width:340px}
+.sourceInfo{padding:14px 22px;border:1px solid #dce8e6;border-radius:14px;background:white}
+.sourceInfo p,.core article>p{margin:8px 0}
+.sourceInfo button,.reportSettings button,.dates12 button{margin:5px 7px 5px 0;padding:10px 14px}
+.sourceInfo .progress{margin-top:10px}
+.core .periodHighlights div{border:0;padding:0}
+.core .periodHighlights dd{font-size:15px;color:#fff}
+.core .dates12 small,.core .refs12 small,.reportSettings small{color:#436d6a}
+.core .weekly12 section>p{margin-top:10px}
+.core .weekly12 .overview12 p{color:#daf0ed}
+.core .lessonHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.core .lessonHead small{color:#4a6d6a}
+.core .weekly12 label,.reportSettings label{display:block;float:none;padding:0;margin:10px 0;font-size:14px;background:none}
+.reportSettings{max-width:850px}
+.reportSettings fieldset{border:0;padding:0;margin:0;min-width:0}
+.reportSettings article{margin-bottom:14px}
+.reportSettings input{width:100%;padding:10px;border:1px solid #b3cdca;border-radius:8px}
+.reportSettings .erase{background:#973b24}
+@media(max-width:800px){
+  .scoreBanner{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px;gap:14px}
+  .scoreBanner>div+div{border:none;padding:0}
+  .scoreBanner select{max-width:100%}
+  .coreHeader nav{margin-left:3px}
+  .coreHeader a{padding:8px 11px}
+  .core .periodHighlights dd{font-size:14px}
+}
+@media(max-width:500px){
+  .aiScore .scoreBanner>div:nth-child(n+3){grid-column:1/-1}
+  .aiScore .scoreBanner>div:nth-child(3) strong{font-size:18px}
+  .aiScore .scoreBanner select{width:100%}
+  .coreHeader a{padding:8px 6px;font-size:14px}
+  .coreHeader b{font-size:13px;padding:4px 7px}
+  .coreHeader>div{height:58px;gap:3px}
+  .coreHeader nav{gap:1px}
+  .core .intro{margin:18px 0 13px}
+  .core h1{font-size:24px}
+  .core .switch button,.core .dates12 button,.core .localProfile button{padding:10px 12px}
+  .core .localProfile{padding:16px;gap:8px}
+  .core .weekly12 .overview12 table{font-size:11px}
+  .core .weekly12 .overview12 th:first-child{width:46px}
+  .scoreBanner strong{font-size:24px}
+}
+@media(max-width:365px){
+  .coreHeader a{padding:8px 4px;font-size:13px}
+  .coreHeader b{padding:4px}
+}
+@media print{.coreHeader,.sourceInfo,.previewOptions,.core .localProfile{display:none}}

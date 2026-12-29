@@ -1,0 +1,39 @@
+.leaderboard{display:grid;gap:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.leaderboard>article{min-width:0}
+.leaderboard .boardStats{margin:0}
+.leaderboard [role=status],.leaderboard [role=alert]{padding:12px 18px;border-radius:12px}
+.leaderboard [role=status]{background:#e0f2ee;color:#095d55}
+.leaderboard [role=alert]{background:#ffede7}
+.leaderboard [role=alert] button{padding:6px 12px}
+.boardList table{width:100%;border-spacing:0;margin:10px 0}
+.boardList td,.boardList th{text-align:left;padding:10px 16px;border-bottom:1px solid #e6efee}
+.boardList th{font-size:13px;color:#52706e;font-weight:500}
+.boardList td:first-child{width:18%;white-space:nowrap}
+.boardList tr>:last-child{text-align:right;width:21%}
+.boardList td b{display:inline-block;border-radius:8px;text-align:center;min-width:30px;padding:3px 6px;color:#44635f;background:#eff4f4}
+.boardList b[data-place="1"]{background:#ffedbc;color:#845207}
+.boardList b[data-place="2"]{background:#e3ebf4;color:#405775}
+.boardList b[data-place="3"]{background:#fce5d3;color:#874426}
+.boardList .isMine{background:#e5f6f0;color:#06644f;font-weight:600}
+.boardList .isMine span{margin-left:9px}
+.boardList td div{display:flex;align-items:center;justify-content:flex-end;font-weight:600}
+.boardList td div>i{width:calc(100% - 84px);margin-right:auto}
+.boardList i{display:block;height:7px;background:#e6eeed;border-radius:6px}
+.boardList i i{background:#72bba8}
+.boardList .isMine i i{background:#007668}
+.boardAccess p,.boardList p,.boardNote{line-height:1.8;color:#4a6767}
+.boardAccess .split b{color:#075c51;font-size:19px;margin-left:6px}
+.boardAccess label{display:block;float:none;padding:0;font-size:14px;font-weight:600;background:none;margin:16px 0}
+.boardAccess input{display:block;width:100%;padding:12px;margin-top:5px;font-size:15px;border-radius:9px;border:1px solid #aac8c3;color:#18383c}
+.boardButtons{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.boardButtons .withdraw{margin-left:auto;background:transparent;color:#963321}
+.boardButtons .withdraw:hover{background:#fff0e9}
+.boardAccess details{margin-top:14px}
+@media(max-width:600px){
+  .boardList td,.boardList th{padding:8px 4px}
+  .boardList tr>:last-child,.boardList td:first-child{width:27%}
+  .boardList td div>i{display:none}
+  .boardList td div{justify-content:flex-start}
+  .boardButtons button{flex-grow:1;padding:11px}
+}
+@media print{.boardAccess{display:none}}

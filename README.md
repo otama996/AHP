@@ -1,29 +1,167 @@
-# AHP · AI Human Profile
+# AI Human Profile · AHP
 
-**Windows 10 / 11 · x64 · 0.2.5**　｜　Microsoft Store 已提交认证 · Submitted for certification
+AHP 在 Windows 本机提供个人评分和报告。**我的评分**只用 Codex 复核用户消息，分别显示成长积分、能力表现和证据可信度，保存六维评分和历史版本。可选数据来源为 Codex 对话和 ChatGPT 导出文件。**排行榜**可与自愿参加同一共享榜的用户比较能力表现，默认不上传。**周报**和**月报**共用累计评分，分别展示该周期内的评分变化、使用、交付与验收记录，支持导出。
 
-[中文主页](https://otama996.github.io/AHP/) · [English](https://otama996.github.io/AHP/en.html) · [隐私策略 / Privacy policy](https://otama996.github.io/AHP/privacy.html)
+采用 [MIT + NO CLAUDE 许可](LICENSE)，源码可查看，使用和再分发受条款限制。[隐私与清除](PRIVACY.md) · [安全反馈](SECURITY.md)
 
-AHP 帮你回顾自己如何与 AI 协作。点开六维图中的「逻辑表现」，你可以看到有多少次对话体现了因果推理、论证结构和批判性思维。成长积分不设上限，能力表现与证据可信度分别显示。
+## Windows x64 · 0.2.5
 
-![我的评分，虚构示例数据](zh-score.png)
+[下载微软签名的在线安装器](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) · [Microsoft Store](https://apps.microsoft.com/detail/9NW6ML0K9FF2) · [English](https://otama996.github.io/AHP/en.html)
 
-| [模型表现](zh-models.png) | [月报](zh-month.png) | [个人名片](zh-profile.png) |
-| --- | --- | --- |
-| 按模型与推理档位对比耗时、估计出错率和一次解决率 | 回顾每周和每月的活动，导出 Markdown 报告 | 记录个人偏好，逐条审核 AI 提炼的建议 |
+这是 AHP 桌面版 0.2.5 的源码快照。在线安装器从 Microsoft Store 获取正式版本，需要联网。本地自行构建的程序不带微软商店签名。
 
-### 如何开始
+### 从源码构建
 
-选择 ChatGPT 导出文件或授权同步本机 Codex 记录。生成新评分需要可用的 Codex 会话。发送复核指令前请核对范围，模型服务可能处理所选片段。报告保存在本机，参榜和 GitHub 同步由你决定。
+在 Windows 上准备 Node.js 24、uv、Rust MSVC、Visual Studio C++ 桌面工具与 Windows SDK。在项目根目录运行以下命令，详情见[桌面版构建说明](docs/desktop.md)。
 
-截图使用虚构示例数据。AI 可能误判，评分仅供个人复盘。请勿公开提交聊天原文、数据库或凭证。
+~~~powershell
+.\desktop\build.ps1
+node desktop\smoke.mjs
+~~~
 
-## English
+### Build from source
 
-AHP helps you understand how you work with AI. Explore six dimensions of your conversations, compare models on your own tasks and review weekly or monthly reports. Growth points have no cap. Performance and evidence reliability appear separately.
+This branch contains the source for AHP 0.2.5. To build on Windows x64, install Node.js 24, uv, Rust with the MSVC toolchain, Visual Studio C++ desktop tools and the Windows SDK. Run the commands above in PowerShell from the repository root. Local builds do not carry a Microsoft Store signature. Use the [Microsoft-signed web installer](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) for the Store edition.
 
-[My score](en-score.png) · [Model performance](en-models.png) · [Monthly report](en-month.png) · [Profile card](en-profile.png)
+The project uses the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and the related parties and uses defined there. Third-party dependencies retain their own licenses.
 
-Select a ChatGPT export or authorize local Codex sync. You need a Codex session to generate a new score. Check the scope before sending a review request. The model service may process selected excerpts. Reports are stored locally. Leaderboard participation and GitHub sync are optional.
+## 个人名片
 
-All screenshots use fictional data. AI reviews can be wrong. Use scores for personal reflection. Please keep chats, database files and credentials private.
+在主页「月报」右侧打开「个人名片」，填写个人身份、技术能力、工作偏好和协作习惯。点击「复制总结指令」，在要总结的对话里发送，由 AI 提炼长期记忆和项目习惯。桌面版可匹配本机 Codex 的最终回复，两端都支持手动导入。新增或修改都需逐条批准后才能导出或授权。已有条目仍在「全部记录」中。
+
+「身份与导出」支持 JSON、Markdown、AGENTS.md、CLAUDE.md、GEMINI.md 和 ChatGPT 上下文复制。选择已批准的记录，生成并审核 JSON 预览。点击「复制同步指令」发给本机 Agent。Agent 协助注册或登录，使用 GitHub CLI 创建私有仓库并同步。首次登录由本人在 GitHub 官网完成验证，无需填写令牌。下载和恢复历史也可通过复制指令执行。连接页可按具体版本授权本机 MCP，默认只读，可随时撤销。详见[个人名片使用说明](docs/memory-center.md)及[架构边界](docs/approved-context.md)。
+
+## Windows 桌面版
+
+本机已构建的项目直接双击根目录的 **AHP.exe**，沿用本项目的评分、历史和授权。此源码版本的 Windows x64 安装包构建目标为 **AHP_0.2.5_x64-setup.exe**。构建和验证后，可在另一台电脑上安装，从开始菜单打开 AHP。安装包自带 Python 和页面资源，使用系统 WebView2，无需安装浏览器扩展、Node.js 或另开服务窗口。
+
+1. 在「设置 → 授权与数据」选择是否启用本机报告。Codex 对话同步单独授权，可先排除项目。仅复核 ChatGPT 文件时无需同步。
+2. 回到「我的评分」，确认可复核的对话数量，或选择 ChatGPT 导出的 conversations*.json。点「复制评分指令」，粘贴到本机 Codex 对话发送即可。指令已包含 AHP 目录和指定来源。保持 AHP 打开。Codex 只读复核，在最终回复中返回标注。AHP 会在 30 分钟内从本机 Codex 记录匹配该条回复，检查授权和样本后自动保存。可随时取消等待。如果 Codex 对话限制了目录访问，按提示允许访问该目录或在该目录打开 Codex。
+3. 「模型表现」「排行榜」「周报」「月报」直接在桌面窗口中查看。导出报告时选择 Markdown 保存位置。退出窗口会关闭本次桌面进程和它启动的同步任务。
+
+**已有项目请直接用根目录入口。** 安装包从空记录开始，默认安装在当前用户的 %LOCALAPPDATA%\AHP，目录变化会影响可见历史。请勿将安装位置指向源码目录，也不要单独移动 AHP.exe。部署和自检见[桌面版说明](docs/desktop.md)。
+
+## 在 Codex 中查看
+
+准备 Windows PowerShell 5.1 或 PowerShell 7 和 [uv](https://docs.astral.sh/uv/)，在固定的 AHP 项目目录执行以下命令。首次安装需要 Python 3.13 和锁定的依赖，不下载评分模型。生成新评分需要可用的 Codex 会话，沿用该会话的账号和用量，无需另外配置 API 密钥。
+
+```powershell
+.\setup-ahp.ps1
+.\open-ahp.ps1 -Demo
+```
+
+在 Codex 打开这个项目，新建会话后说“看我的 AHP 评分”“显示 AHP 本周周报”或“看上个月的月报”。[项目技能](.agents/skills/ahp-report/SKILL.md)会把报告摘要带入当前对话。希望仅在电脑上阅读时，可在独立的 PowerShell 窗口执行命令。
+
+| 需求 | 命令 |
+| --- | --- |
+| 我的评分 | `.\open-ahp.ps1 -Report profile` 默认读取综合报告，单一来源加 `-Source chatgpt` 或 `-Source codex` |
+| 本周和本月概览 | `.\open-ahp.ps1` |
+| 本周或本月 | `.\open-ahp.ps1 -Report weekly` 或 `.\open-ahp.ps1 -Report monthly` |
+| 上周或上月 | 对应命令加 `-Period previous` |
+| 指定日期所在周或指定月 | `.\open-ahp.ps1 -Report weekly -Period 2026-01-21` 或 `.\open-ahp.ps1 -Report monthly -Period 2026-01` |
+| 仅看虚构周月报 | `.\open-ahp.ps1 -Demo`，不读取个人资料 |
+| 查看已保存的模型表现 | `.\open-ahp.ps1 -Report models` |
+| 扫描已同步的 Codex 轮次并更新耗时 | `.\open-ahp.ps1 -Report models -Refresh` |
+
+查询不需要 Edge、MCP 或常驻服务，不自动授予权限。已在设置中开启历史自动同步时，周月报会在同步到期时更新本机副本。
+
+## 浏览器扩展
+
+也可继续用浏览器查看雷达图、核对评分依据或管理授权。此入口需要 Microsoft Edge 和 [Node.js 24](https://nodejs.org/)。已构建本版扩展的用户可以跳过第一行。
+
+```powershell
+.\setup-ahp.ps1 -Browser
+.\open-ahp.ps1 -Browser
+```
+
+1. 在脚本启动的 Edge 窗口打开 `edge://extensions`。首次安装请打开开发人员模式，选择「加载解压缩的扩展」，指向本项目的 `extension\dist`。已安装时点击扩展的「重新加载」，重新打开页面。
+2. 打开 AI Human Profile，确认「已连接」。从「我的评分」「模型表现」「排行榜」「周报」「月报」中选择需要的页面。
+3. 首次查看周月报可在「设置 → 授权与数据」阅读说明并自愿启用本机报告。Codex 对话同步单独授权，支持按项目排除、仅同步一次或开启自动同步。
+
+旧辅助功能已隐藏，旧书签仍可打开周报、月报和设置，其余工作台链接回到评分页。切换界面不会删除历史记录或变更既有授权。原先已启用的后台记录和同步可能继续运行，可在设置中撤回。
+
+## 模型表现
+
+在设置中启用本机报告并同步允许分析的 Codex 项目。对本项目中的 Codex 说「更新模型表现，复核新增对话」。筛选后的用户提问、助手最终回复和后续反馈片段会进入这次 Codex 会话。复核后在「模型表现」页选择模型、排序或过滤小样本。可在 `extension` 目录运行 `node export.mjs Models` 导出离线交互快照到 `data`，仅包含汇总。
+
+单独运行 `-Refresh` 会在已开启自动同步时先更新本机副本，随后核对账号、项目和索引版本，匹配本机普通和 Zstandard 压缩的轮次记录。只同步过一次的用户可以再次手动同步后再扫描。已更改但未同步的会话沿用上次快照。刷新重算耗时，保留提问、回答和紧随其后的反馈未变的复核结论。新增或变更的回答等待复核。日常查看不扫描对话、不启动模型。
+
+| 指标 | 计算范围 |
+| --- | --- |
+| 出错率 | 可判断对错的回答中，存在实质错误、漏做既定要求或错误声称已完成的比例。包含修复轮。 |
+| 一次解决率 | 能判断结果的新需求中，首轮解决的比例。首轮答错、部分完成或受阻都计未解决。后续修复、同一需求内的继续执行不作为新需求。 |
+| 平均耗时 | 统计有用户输入、已完成且有非空最终回复文本的轮次。回复记录缺失、无法解析或正文仅含空白时，跳过整轮。仅对非负整数 `duration_ms` 取算术平均，包含工具运行和等待。每轮按 `turn_context` 中的模型和推理档位归组，无法识别时标记未知。 |
+
+两个比例的样本有重叠。新要求、主观偏好或执行中断本身不能证明模型出错。无后续反馈不能证明成功。对话复核含回答中可见的交付内容、助手报告的具体检查和后续反馈，可能高估成功或漏掉错误，不能替代独立复测。不同模型承担的工作难度、样本量和可判比例可能不同。模型表现独立于个人评分、验收和排行榜。
+
+## 我的评分
+
+**新评分只由 Codex 复核生成。** 先在桌面版或扩展的设置中启用本机报告，再在对应工作目录的 Codex 会话中指定要复核的记录。只有明确发起复核时，筛选后的用户消息片段才会进入当前会话。
+
+1. **Codex 对话**　排除不希望读取的项目，再选择「仅同步一次」或「开启自动同步」。在此项目的 Codex 会话里说「用 Codex 抽样复核我的聊天记录，更新评分和周月报」。复核后重新打开评分页，或展开「如何更新 Codex 抽样评分」并点击「重新读取评分」。新消息同步到本机后，需要再次发起复核才会有新标注。仅查看报告不会发起复核。
+2. **ChatGPT 导出文件**　将导出包解压后，在本项目的 Codex 会话中说「请用 Codex 抽样复核我指定的 ChatGPT 导出文件，更新评分和周月报」，并给出 `conversations*.json` 文件的完整路径。可同时指定多份，合计最多 64 MB。复核文件无需开启对话同步。发布时重新核对样本，更新本批覆盖的片段，保留其他已复核片段。
+
+如果 Codex 暂时不可用，仍可查阅已保存的结果。项目不会切换到其他模型或自动生成新评分。
+
+**如何取样**　从已同步、带日期的 Codex 用户消息或指定的 ChatGPT 文件中过滤重复和疑似敏感内容，取 6 至 160 字符的整行，要求至少 6 个汉字或至少 3 个英文单词（合计至少 8 个字母）。每条消息保留最长的合格行，每批按会话时间顺序最多分三段，各取最长的一条。后续 Codex 对话复核只从新增或修改的消息中抽样，保留仍有效的历史标注。没有新的合格样本时沿用上次结果。Codex 按[行为指标](backend/dimensions.py)复核，标注支持或反例。同段中较长的合格表述更容易被选中。桌面版在本机检查待复核样本，只向页面返回状态和数量。已发布批次不会因升级重新取样。
+
+**如何看分数**　首页、命令行、周报和月报共用同一批可见证据，按会话和指标去重。
+
+- **成长积分**不设上限。同一会话每项指标最多记一次，支持 +1、反例 −1、两者都有计 0，未标注不计。只有同一片段明确支持基础指标和额外行为时才提高该项积分。独立解决复杂问题 +5，跨领域知识迁移 +8，主动发现并纠正错误 +10，经验证的原创方案 +20。同一指标只取最高档，替代基础分。旧标注不推断额外奖励。可见范围缩小、记录更正或新反例可能降低积分，净积分可以为负。
+- **能力表现**为 0 至 100 分。每个会话每项指标最多一票，支持计 1，反例计 0，两者都有计 0.5。指标分为 100 × 票值之和 ÷（投票会话数 + 2）。维度分取已覆盖指标的均值，展示需至少 3 个会话和 2 项指标。只有至少 2 项指标各出现在至少 2 个会话里的达标维度才计入能力表现，各维等权。未达门槛显示证据不足。额外成长奖励不影响能力表现。公式、来源或计入维度变化时，报告不计算总分差。
+- **证据可信度**以明确证据覆盖率表示。22 项指标每项最多计 6 个方向明确的会话，单独支持或反例均计入，混合票不计。合计除以 132 显示为百分比。此值描述样本覆盖，不能解读成评分准确概率。单个维度的高、中、低置信度另含稳定性判断。样本量和话题都会影响表现，不能据此诊断或推断个人能力排名。
+
+**分页和重试**　每次最多 96 条片段，同一会话的入选片段放在同一批。跨会话和来源按规范化后的片段指纹去重。看到还有后续批次时，保存后保持相同来源，再复制一条新指令。命令行的 `sample` 在还有下一批时返回 `more: true`。每次只用本批的摘要和序号。回复超过 1 MiB、字段重复、授权或样本变化时，本批不保存，已提交的前批保留。同步进程被强制终止后，系统释放进程锁，恢复时仍会检查原授权。无需删除锁文件。
+
+**评分历史**　升级时在当前范围重算，不改写已发布的旧版分数。旧版未记录的积分和可信度留空。每个来源独立保存，重复分析相同证据不增加版本。浏览器可选择来源和最近 50 个可见版本，命令行列出最近 5 个。全部来源按当前可用的会话共同统计。当前总评和周月报只纳入 Codex 已复核的片段。旧版自动评分和历史画像单独归档，供查阅。所选来源还没有 Codex 复核结果时，命令行会明确标注旧版报告。
+
+## 外观和语言
+
+在设置顶部切换浅色或深色，或从 Language 选择简体中文 / English。语言切换会重载当前页面。偏好只保存在当前浏览器扩展或桌面 WebView 的本地存储中。原始证据、项目名、用户文本和部分旧版报告沿用原文。
+
+## 排行榜
+
+在「模型表现 → 查看模型排行榜」或「排行榜 → 模型榜」按一次解决率、出错率或平均耗时比较模型。可按所选指标筛选至少 10 个样本。跨推理档位合并，按显示值并列，分母为零显示横线。本机查看不连接共享服务。
+
+共享榜需手填信任的 HTTPS 地址。先查看，再展开核对清单，确认后才上传。个人榜与模型榜分别绑定和撤回。切换安装目录或清除记录前请先撤回两边的提交。详见[共享模型接口](docs/leaderboard.md)和[隐私说明](PRIVACY.md)。
+
+扩展内打开「排行榜」，输入组织者提供的 HTTPS 地址。点击「只看榜单」可查看前十名，无需上传分数。项目不预设公共服务器，组织者可[单独搭建共享榜](docs/leaderboard.md)。
+
+有当前能力表现分后，点击「参加并上传」才会提交分数。排行榜取全部可见来源的当前能力表现分，成长积分与证据可信度不上传，忽略评分页的历史版本选择。刷新只查询已上榜的分数。新评分需手动更新，重复提交只保留一条。要撤回时，先点「退出并删除上榜分数」，再清除本机记录。
+
+同分并列，名次等于高于该分数的人数加一。排名占比为名次除以参榜人数，向上取到百分数小数点后两位。例如 20 人中有 2 人分数更高，显示第 3 名、前 15%。仅 1 人时不显示占比。数据仅代表本榜自愿提交的分数，未验证真人身份或评分真实性，不能推断人群能力百分位。
+
+## 周报和月报
+
+- 周报默认周一至周日。旧版已启用计划的记录沿用原来的周起点。月报按本机自然月计算。浏览器默认显示本周或本月。
+- 我的评分、本周周报和本月月报共用累计评分。更新时，Codex 新复核的证据并入已有记录，按会话和指标去重。打开报告不会重新抽样或按周期重评。已结束的报告取当时已发布的最后一个累计版本，之后复核的旧消息不会回填到过去。
+- 周报比较周初与当前或周末，月报比较月初与当前或月末。期初取周期开始前最后一次评分。期初无记录时可比较本期首次与最新版本，只有一个版本时不显示变化。没有更新时沿用期初评分。来源一致时比较共同可计分的维度，可计分维度集合也一致时才比较总分。
+- 使用活跃度根据已同步的 Codex 用户消息统计。跨天会话在同一周期内只计一次。缺失值用「—」或文字标明。
+- 工作产出按创建、自测、交付、返工各自的发生日统计。同一任务在周期内多次交付只算一项。成果质量按本人确认日统计。单纯聊天和助手交付都不会自动算作本人验收。
+- 已结束的相邻周期可比较总量。已有同类任务和相同完成方式的数据时，单项样本两期各至少三条才显示相应差值。
+- 浏览器可导出 Markdown，包含统计、每日数字和建议，省略任务名称、对话原文、引文和项目标识。撤权或清除数据不会删除已经下载的文件。
+
+## 升级与排错
+
+- 升级前停止本副本服务，备份 `data` 到受保护的位置。保留原目录，用新源码更新后重新执行安装命令。使用浏览器时增加 `-Browser` 并在扩展管理页重载扩展。扩展构建会更新本机访问材料，勿复制别人的 `dist`。目录改变会影响扩展身份和工作台记录范围。
+- 可选浏览器服务的默认地址为 `127.0.0.1:18761`。端口有其他版本或另一份安装时，先确认旧进程路径再停止它。若要并存，调整本副本 `config/local.json` 的端口，重新构建和启动。`.\open-ahp.ps1 -BackendOnly` 仅启动后台服务。希望能用 Ctrl+C 停止时，先在独立终端运行 `.\backend\.venv\Scripts\python.exe backend\main.py`，再在另一终端运行 `.\open-ahp.ps1 -Browser`。
+- 已缓存安装依赖时可用 `.\setup-ahp.ps1 -Offline` 安装。这只控制软件包下载，生成新评分仍需 Codex。卸载、清除、备份和权限见[数据说明](PRIVACY.md)。
+
+## 开发与发布
+
+```powershell
+.\backend\.venv\Scripts\python.exe backend\release_check.py --history
+Set-Location backend
+.\.venv\Scripts\python.exe -m pytest -q
+Set-Location ..
+.\setup-ahp.ps1 -Browser
+Set-Location extension
+$env:AHP_BROWSER = 'msedge'
+npm.cmd test
+```
+
+请用隔离副本跑测试。扩展测试会重建访问材料，使用临时浏览器配置和虚构记录。[桌面版构建说明](docs/desktop.md)
+
+## 许可
+
+本项目选择 [MIT + NO CLAUDE 1.0](https://github.com/the-shop/mitnc)，标识为 `LicenseRef-MITNC-1.0`。条款排除 Anthropic 及其中定义的相关主体和用途，同时保留独立使用者为自身非 Anthropic 目的选择工具的空间。因存在主体限制，按[开放源代码定义第 5 条](https://opensource.org/osd)应称为受限许可的源码可用项目。完整条件见 [LICENSE](LICENSE)。

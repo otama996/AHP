@@ -1,0 +1,18 @@
+.runtime19 .check24{border-top:3px solid #267866}
+.check24 h2{margin:0}
+.checkGrid24{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin:16px 0;align-items:start}
+.checkGrid24>div{min-width:0}
+.check24 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed;margin-bottom:10px}
+.check24 th,.check24 td{padding:10px 4px;text-align:center;color:#20504a;border-bottom:1px solid #dce9e5;font-size:14px}
+.check24 td{font-size:18px;font-weight:650}
+.check24 th:first-child{text-align:left;width:23%}
+.check24 thead th{background:#edf5f3;font-size:13px;font-weight:500}
+.check24 small{display:block;line-height:1.7;font-size:13px;color:#506469}
+.check24 .next24{color:#13594f;padding-left:12px;border-left:3px solid #519e8c}
+.check24 .advice24{background:#f2f6f8;border-radius:13px;padding:16px;color:#2f4c54}
+.check24 .advice24 .line19 span{padding:2px;background:none}
+.check24 .advice24 p b{color:#0e6254;font-variant-numeric:tabular-nums}
+.check24 .links24{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:15px;font-size:14px}
+.check24 summary{font-size:13px;color:#495f64;cursor:pointer}
+@media(max-width:900px){.checkGrid24{grid-template-columns:1fr;gap:6px}}
+@media(max-width:580px){.check24 th,.check24 thead th{font-size:12px}.check24 td{font-size:16px}.check24 .advice24{padding:12px}}
