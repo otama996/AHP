@@ -16,7 +16,12 @@ h1{font-size:clamp(35px,4vw,52px);letter-spacing:-.03em;line-height:1.25;margin:
 h1 span{color:var(--teal)}
 p{color:var(--sub);margin:0 0 1em}
 .status{display:inline-flex;border-radius:7px;color:white;background:var(--ink);font-size:14px;font-weight:600;padding:11px 16px;gap:10px;margin:10px 0}
-.status:before{content:'';background:var(--mint);width:8px;height:8px;border-radius:50%}
+.status{text-decoration:none;line-height:1.5}
+.status svg{flex:none;color:var(--mint)}
+.status:hover{background:#19474b;text-decoration:none}
+.status:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;font-weight:600}
+.install{margin-bottom:5px}
 figure{margin:0}figure a{display:block}
 figure img{width:100%;display:block;height:auto;border-radius:10px;box-shadow:0 12px 35px #0b383418;border:1px solid #183c411c}
 figcaption,small{font-size:13px;color:var(--sub);display:block}

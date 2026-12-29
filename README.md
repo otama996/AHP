@@ -1,6 +1,14 @@
 # AHP · AI Human Profile
 
-**Windows 10 / 11 · x64 · 0.2.5**　｜　Microsoft Store 已提交认证 · Submitted for certification
+**Windows 10 (19041+) / 11 · x64 · 0.2.5**
+
+**[下载微软签名的安装器 / Download Microsoft-signed installer](https://get.microsoft.com/installer/download/9NW6ML0K9FF2)** · [Microsoft Store](https://apps.microsoft.com/detail/9NW6ML0K9FF2)
+
+此在线安装器由 Microsoft Corporation 签名，运行时会从 Microsoft Store 下载 AHP。安装需要联网。
+
+**[查看源码 / View source](https://github.com/otama996/AHP/tree/source-0.2.5)** · [源码 ZIP / Source ZIP](https://github.com/otama996/AHP/archive/refs/heads/source-0.2.5.zip) · [MIT + NO CLAUDE (MITNC-1.0)](LICENSE)
+
+应用源码在 [source-0.2.5](https://github.com/otama996/AHP/tree/source-0.2.5) 分支，main 分支用于官网。源码使用受限许可，Anthropic、Claude 及相关主体和用途的具体排除范围见 [LICENSE 第 2 节](LICENSE)。
 
 [中文主页](https://otama996.github.io/AHP/) · [English](https://otama996.github.io/AHP/en.html) · [隐私策略 / Privacy policy](https://otama996.github.io/AHP/privacy.html)
 
@@ -19,6 +27,10 @@ AHP 帮你回顾自己如何与 AI 协作。点开六维图中的「逻辑表现
 截图使用虚构示例数据。AI 可能误判，评分仅供个人复盘。请勿公开提交聊天原文、数据库或凭证。
 
 ## English
+
+[Download the Microsoft-signed web installer](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) or [view AHP in Microsoft Store](https://apps.microsoft.com/detail/9NW6ML0K9FF2). The installer needs an internet connection to get AHP from the Store.
+
+[Browse the 0.2.5 source](https://github.com/otama996/AHP/tree/source-0.2.5) or [download the source ZIP](https://github.com/otama996/AHP/archive/refs/heads/source-0.2.5.zip). The application source is available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Section 2 defines the exclusions for Anthropic, Claude and related parties and uses.
 
 AHP helps you understand how you work with AI. Explore six dimensions of your conversations, compare models on your own tasks and review weekly or monthly reports. Growth points have no cap. Performance and evidence reliability appear separately.
 
