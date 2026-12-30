@@ -4,11 +4,11 @@
 
 AHP helps you review how you work with AI. Open **Reasoning** in the six-dimensional score chart to see how many conversations show evidence of causal reasoning, structured arguments and critical thinking. Growth points have no cap. Performance and evidence reliability are shown separately.
 
-**[Download the Windows x64 installer · 0.2.6](https://github.com/otama996/AHP/releases/download/v0.2.6/AHP_0.2.6_x64-setup.exe)** · [Release notes](https://github.com/otama996/AHP/releases/tag/v0.2.6) · [All versions](https://github.com/otama996/AHP/releases)
+**[Download the Windows x64 installer · 0.2.7](https://github.com/otama996/AHP/releases/download/v0.2.7/AHP_0.2.7_x64-setup.exe)** · [Release notes](https://github.com/otama996/AHP/releases/tag/v0.2.7) · [All versions](https://github.com/otama996/AHP/releases)
 
 Requires Windows 10 (build 19041 or later) or Windows 11. The standalone installer is unsigned, so Windows may show an unknown publisher warning. Alternatively, use the [Microsoft-signed web installer](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) to get AHP from the [Microsoft Store](https://apps.microsoft.com/detail/9NW6ML0K9FF2). The web installer needs an internet connection. Each edition keeps separate local records.
 
-**New in 0.2.6**　This release fixes an “Access denied” error when running scoring, reporting and profile sync commands in the Store edition. Settings now shows the program and data folders separately. Copy fresh commands after updating.
+**New in 0.2.7**　If you use an earlier GitHub edition, install this release manually once. After that, AHP checks for updates on startup and shows what changed.
 
 ![AHP score chart showing six dimensions and supporting evidence with fictional data](en-score.png)
 
@@ -24,6 +24,6 @@ Requires Windows 10 (build 19041 or later) or Windows 11. The standalone install
 
 The model service may process selected excerpts. Reports stay on your PC. Leaderboard participation and GitHub sync are optional. Screenshots use fictional data. AI reviews can be wrong, so use scores for personal reflection. Keep chat transcripts, databases and credentials private.
 
-[Product website](https://otama996.github.io/AHP/en.html) · [Privacy policy](https://otama996.github.io/AHP/privacy.html#en) · [Browse the 0.2.6 source](https://github.com/otama996/AHP/tree/source-0.2.6) · [Source ZIP](https://github.com/otama996/AHP/archive/refs/tags/v0.2.6.zip)
+[Product website](https://otama996.github.io/AHP/en.html) · [Privacy policy](https://otama996.github.io/AHP/privacy.html#en) · [Browse the 0.2.7 source](https://github.com/otama996/AHP/tree/source-0.2.7) · [Source ZIP](https://github.com/otama996/AHP/archive/refs/tags/v0.2.7.zip)
 
-The `source-0.2.6` branch contains the application code. The `main` branch hosts the website. The source is available under the restricted [MIT + NO CLAUDE (MITNC-1.0) license](LICENSE). Section 2 defines the exclusions for Anthropic, Claude and related parties and uses.
+The `source-0.2.7` branch contains the application code. The `main` branch hosts the website. The source is available under the restricted [MIT + NO CLAUDE (MITNC-1.0) license](LICENSE). Section 2 defines the exclusions for Anthropic, Claude and related parties and uses.
