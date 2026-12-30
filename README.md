@@ -4,13 +4,13 @@ AHP 在 Windows 本机提供个人评分和报告。**我的评分**只用 Codex
 
 采用 [MIT + NO CLAUDE 许可](LICENSE)，源码可查看，使用和再分发受条款限制。[隐私与清除](PRIVACY.md) · [安全反馈](SECURITY.md)
 
-## Windows x64 · 0.2.6
+## Windows x64 · 0.2.7
 
-[下载 0.2.6 独立安装包](https://github.com/otama996/AHP/releases/download/v0.2.6/AHP_0.2.6_x64-setup.exe) · [下载微软签名的在线安装器](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) · [Microsoft Store](https://apps.microsoft.com/detail/9NW6ML0K9FF2) · [English](https://otama996.github.io/AHP/en.html)
+[下载 0.2.7 独立安装包](https://github.com/otama996/AHP/releases/download/v0.2.7/AHP_0.2.7_x64-setup.exe) · [下载微软签名的在线安装器](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) · [Microsoft Store](https://apps.microsoft.com/detail/9NW6ML0K9FF2) · [English](https://otama996.github.io/AHP/en.html)
 
-这是 AHP 桌面版 0.2.6 的源码快照。GitHub 独立安装包未签名。在线安装器从 Microsoft Store 获取正式版本，需要联网。本地自行构建的程序不带微软商店签名。
+这是 AHP 桌面版 0.2.7 的源码快照。GitHub 独立安装包未签名。在线安装器从 Microsoft Store 获取正式版本，需要联网。本地自行构建的程序不带微软商店签名。
 
-0.2.6 修复商店版调用评分、报告和个人名片等命令时可能遇到的访问权限问题。更新后请从应用重新复制指令。设置页会分别显示程序目录与记录目录。
+更新说明与下载见 [GitHub Releases](https://github.com/otama996/AHP/releases)。
 
 ### 从源码构建
 
@@ -23,7 +23,7 @@ node desktop\smoke.mjs
 
 ### Build from source
 
-This branch contains the source for AHP 0.2.6. To build on Windows x64, install Node.js 24, uv, Rust with the MSVC toolchain, Visual Studio C++ desktop tools and the Windows SDK. Run the commands above in PowerShell from the repository root. Local builds do not carry a Microsoft Store signature. Use the [Microsoft-signed web installer](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) for the Store edition.
+This branch contains the source for AHP 0.2.7. To build on Windows x64, install Node.js 24, uv, Rust with the MSVC toolchain, Visual Studio C++ desktop tools and the Windows SDK. Run the commands above in PowerShell from the repository root. Local builds do not carry a Microsoft Store signature. Use the [Microsoft-signed web installer](https://get.microsoft.com/installer/download/9NW6ML0K9FF2) for the Store edition.
 
 The project uses the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and the related parties and uses defined there. Third-party dependencies retain their own licenses.
 
@@ -35,7 +35,7 @@ The project uses the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Section 2 e
 
 ## Windows 桌面版
 
-本机已构建的项目直接双击根目录的 **AHP.exe**，沿用本项目的评分、历史和授权。此源码版本的 Windows x64 安装包构建目标为 **AHP_0.2.6_x64-setup.exe**。构建和验证后，可在另一台电脑上安装，从开始菜单打开 AHP。安装包自带 Python 和页面资源，使用系统 WebView2，无需安装浏览器扩展、Node.js 或另开服务窗口。
+本机已构建的项目直接双击根目录的 **AHP.exe**，沿用本项目的评分、历史和授权。此源码版本的 Windows x64 安装包构建目标为 **AHP_0.2.7_x64-setup.exe**。构建和验证后，可在另一台电脑上安装，从开始菜单打开 AHP。安装包自带 Python 和页面资源，使用系统 WebView2，无需安装浏览器扩展、Node.js 或另开服务窗口。
 
 1. 在「设置 → 授权与数据」选择是否启用本机报告。Codex 对话同步单独授权，可先排除项目。仅复核 ChatGPT 文件时无需同步。
 2. 回到「我的评分」，确认可复核的对话数量，或选择 ChatGPT 导出的 conversations*.json。点「复制评分指令」，粘贴到本机 Codex 对话发送即可。指令已包含 AHP 目录和指定来源。保持 AHP 打开。Codex 只读复核，在最终回复中返回标注。AHP 会在 30 分钟内从本机 Codex 记录匹配该条回复，检查授权和样本后自动保存。可随时取消等待。如果 Codex 对话限制了目录访问，按提示允许访问该目录或在该目录打开 Codex。

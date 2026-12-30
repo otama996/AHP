@@ -21,8 +21,7 @@ RESTRICTED = "http://schemas.microsoft.com/appx/manifest/foundation/windows10/re
 LOGOS = ("StoreLogo", "Square150x150Logo", "Square44x44Logo")
 
 
-def store_release():
-    """Keep the Store build independent of the local EXE and NSIS output."""
+def store_environment():
     tools = BASE / ".tools"
     env = os.environ.copy()
     if (tools / "cargo/bin/cargo.exe").is_file():
@@ -35,6 +34,13 @@ def store_release():
         flags = "\x1f".join(env["RUSTFLAGS"].split())
     remap = f"--remap-path-prefix={BASE.parent}=ahp"
     env["CARGO_ENCODED_RUSTFLAGS"] = flags + "\x1f" + remap if flags else remap
+    return env
+
+
+def store_release():
+    """Keep the Store build independent of the local EXE and NSIS output."""
+    env = store_environment()
+    target = Path(env["CARGO_TARGET_DIR"])
     subprocess.run([BASE / "node_modules/.bin/tauri.cmd", "build", "--no-bundle",
                     "--ci", "--", "--locked"], cwd=BASE, env=env, check=True)
     exe = target / "release/AHP.exe"
@@ -96,6 +102,7 @@ def main():
     parser.add_argument("--developer")
     parser.add_argument("--family", help="Check package family name against Partner Center")
     parser.add_argument("--version", default="1.0.0.0")
+    parser.add_argument("--output", type=Path, help="Separate build directory for submission checks")
     args = parser.parse_args()
     fields = (args.name, args.publisher, args.display, args.developer)
     if args.preview or args.local_test:
@@ -116,7 +123,7 @@ def main():
     tool = max(sdk.glob("10.*/x64/makeappx.exe"),
                key=lambda p: tuple(map(int, p.parents[1].name.split("."))))
     release = json.loads((TAURI/"tauri.conf.json").read_bytes())["version"]
-    out = BASE/"dist"/"store"
+    out = args.output or BASE/"dist"/"store"
     out.mkdir(parents=True, exist_ok=True)
     label = "PREVIEW" if args.preview else "LOCALTEST" if args.local_test else "STORE"
     target = out/f"AHP-{release}-{label}-{args.version}-x64-unsigned.msix"
@@ -136,7 +143,10 @@ def main():
             prepare.runtime(tree, work)
             prepare.sources(tree)
             shutil.copyfile(exe, tree/"AHP.exe")
-            shutil.copyfile(TAURI/"payload/THIRD-PARTY.txt", tree/"THIRD-PARTY.txt")
+            if args.preview:
+                shutil.copyfile(TAURI/"payload/THIRD-PARTY.txt", tree/"THIRD-PARTY.txt")
+            else:
+                prepare.notices(tree, store_env=store_environment())
             for logo in LOGOS:
                 shutil.copyfile(TAURI/"icons"/(logo+".png"), tree/"Assets"/(logo+".png"))
         (tree/"config/store-family.txt").write_text(family, encoding="ascii")

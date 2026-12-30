@@ -16,6 +16,8 @@ use tokio::{
     time::timeout,
 };
 
+mod updates;
+
 struct Host {
     child: Child,
     output: BufReader<ChildStdout>,
@@ -229,7 +231,12 @@ fn main() {
     if args.nth(1).as_deref() == Some(std::ffi::OsStr::new("--ahp-cli")) {
         std::process::exit(run_cli(&root, args));
     }
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(feature = "standalone-updater")]
+    let builder = builder
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(updates::standalone::Pending::default());
+    builder
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.unminimize();
@@ -242,6 +249,9 @@ fn main() {
             selected: Mutex::new(Vec::new()),
         })
         .invoke_handler(tauri::generate_handler![
+            updates::update_channel,
+            updates::standalone::check_update,
+            updates::standalone::install_update,
             dashboard,
             project_folder,
             choose_exports,

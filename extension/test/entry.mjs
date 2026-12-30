@@ -284,7 +284,19 @@ test('desktop bundle switches themes and exports the English weekly report throu
   const launch=await load(t,dir,'dashboard.html','#settings',true)
   globalThis.fetch=()=>{throw Error('Unexpected request')}
   let saved,identity,reviewStatus='idle',attempts=0
+  let checks=0,updates=0
   window.__TAURI__={core:{invoke:async(command,args)=>{
+    if(command==='update_channel')return {channel:'github',version:'1.0.0'}
+    if(command==='check_update'){
+      checks++
+      if(checks===2)throw Error('offline')
+      return checks===1?{version:'1.0.1',notes:'合成记录。\n\nSynthetic update.'}:null
+    }
+    if(command==='install_update'){
+      assert.deepEqual(args,{version:'1.0.1'})
+      updates++
+      throw Error('bad signature')
+    }
     if(command==='project_folder')return 'test-folder'
     if(command==='choose_exports')return ['/fixture/selected.json']
     if(args.action==='summary')return {status:200,data:{messages:0,threads:0,unknown:0,
@@ -325,6 +337,22 @@ test('desktop bundle switches themes and exports the English weekly report throu
   await launch()
   await until(()=>button('Agree and enable local reports'))
   assert.equal(document.documentElement.lang,'en-US')
+  await until(()=>button('Update and restart'))
+  assert.match(document.body.textContent,/Synthetic update/)
+  assert.equal(checks,1)
+  window.confirm=()=>false
+  await click('Update and restart')
+  assert.equal(updates,0)
+  window.confirm=()=>true
+  await click('Update and restart')
+  await until(()=>document.body.textContent.includes('signature verification'))
+  assert.equal(updates,1)
+  await click('Check for updates')
+  await until(()=>document.body.textContent.includes('Couldn’t check GitHub'))
+  await click('Check for updates')
+  await until(()=>document.body.textContent.includes('up to date'))
+  query('.desktopUpdate input').click()
+  assert.equal(localStorage.getItem('ahp-startup-updates'),'off')
   await click('Switch to light')
   await until(()=>button('Switch to dark'))
   query('a[href="#memory"]').click()

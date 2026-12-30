@@ -44,6 +44,7 @@ html[lang=en-US] .weekly12 .overview12 th:first-child{width:16%}
     .core :is(p,dd,small,footer,.project26,.boardNote,.modelNote,.sourceInfo p,.modelPanel table small,.comp15 p,.refs12>div){color:var(--dim)}
     .core :is(a,summary,.boardAccess .split b,.modelPanel th[scope=row],.aiPeriod strong,.periodHighlights dt,.advice12 h3){color:var(--accent)}
     .core :is(button,.desktopStart){background:var(--accent);color:#0c2523}
+    .core .desktopGuide a.desktopStart{color:#0c2523}
     .core button:hover:enabled{background:#91f7de;color:#0c2523}
     .core :is(button.muted,button[aria-pressed=false],.desktopCopy button.muted,.overview12 p button){background:var(--chip);color:#a1efe0}
     .core :is(button.erase,button.erase26,.boardButtons .withdraw){background:#4a282c;color:#ffb9b2}
@@ -108,3 +109,12 @@ html[lang=en-US] .weekly12 .overview12 th:first-child{width:16%}
   .modelRanking .modelPanel{padding:14px}
   .scopeSwitch .muted{margin-left:0}
 }
+.core .desktopUpdate{max-width:850px;margin:0 0 18px;overflow-wrap:anywhere}
+.desktopUpdate h2{margin:0;font-size:18px}
+.desktopUpdate .updateRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.desktopUpdate .updateRow small{margin-right:auto;color:var(--dim)}
+.desktopUpdate .updateNotes{white-space:pre-line;line-height:1.65;max-height:12em;overflow:auto}
+.core .desktopUpdate label{float:none;display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:0;font-size:14px;cursor:pointer}
+html[data-theme] .core .desktopUpdate label{background:none;color:var(--ink)}
+.desktopUpdate input{accent-color:var(--accent)}
+@media print{.desktopUpdate{display:none}}

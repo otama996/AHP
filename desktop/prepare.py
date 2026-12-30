@@ -80,15 +80,17 @@ def sources(dest, *, smoke_python=None):
                    cwd=dest / "backend", check=True)
 
 
-def notices(dest):
+def notices(dest, *, store_env=None):
     parts = []
     for name in ("react", "react-dom", "scheduler"):
         package = PROJECT / "extension/node_modules" / name
         version = json.loads((package / "package.json").read_bytes())["version"]
         parts.extend([f"{name} {version}", (package / "LICENSE").read_text(encoding="utf-8")])
+    cargo = shutil.which("cargo", path=store_env["PATH"]) if store_env else "cargo"
     meta = subprocess.check_output(
-        ["cargo", "metadata", "--format-version", "1", "--locked",
-         "--filter-platform", "x86_64-pc-windows-msvc"], cwd=DESKTOP / "src-tauri")
+        [cargo or "cargo", "metadata", "--format-version", "1", "--locked",
+         *([] if store_env else ["--features", "standalone-updater"]),
+         "--filter-platform", "x86_64-pc-windows-msvc"], cwd=DESKTOP / "src-tauri", env=store_env)
     for package in json.loads(meta)["packages"]:
         if not package["source"]:
             continue

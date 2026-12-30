@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "AHP",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "identifier": "local.ai-human-profile.desktop",
   "build": {
     "frontendDist": "../dist/ui"

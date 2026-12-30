@@ -29,7 +29,8 @@ const fixturePython=dir=>join(installedTest?project:dir,'backend/.venv/Scripts/p
 function unpackStore(dir){
   const version=process.argv[process.argv.indexOf('--store')+1]
   assert.match(version||'',/^\d+\.\d+\.\d+\.0$/,'--store requires the MSIX version')
-  const msix=join(desktop,'dist/store',`AHP-${config.version}-STORE-${version}-x64-unsigned.msix`)
+  const output=process.argv.includes('--store-dir')?process.argv[process.argv.indexOf('--store-dir')+1]:join(desktop,'dist/store')
+  const msix=join(output,`AHP-${config.version}-STORE-${version}-x64-unsigned.msix`)
   const sdk=join(process.env['ProgramFiles(x86)'],'Windows Kits/10/bin')
   const makeappx=readdirSync(sdk).filter(v=>v.startsWith('10.'))
     .sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))
@@ -266,6 +267,24 @@ async function exercise(dir,layout,dataRoot,reopen=false){
     }
     await p.getByText('开始使用 AHP').waitFor()
     assert.ok(p.url().startsWith('https://tauri.localhost/dashboard.html'))
+    const channel=()=>p.evaluate(()=>window.__TAURI__.core.invoke('update_channel'))
+    assert.deepEqual(await channel(),{version:config.version,channel:storeTest?'store':'local'})
+    assert.equal(await p.evaluate(async()=>{
+      try{await window.__TAURI__.core.invoke('check_update');return 'unexpected'}catch(error){return String(error)}
+    }),'disabled')
+    if(layout==='installer'){
+      // 7-Zip extraction does not create the NSIS uninstaller. Simulate its
+      // presence after startup so this test never checks the live update feed.
+      const marker=join(dir,'uninstall.exe')
+      writeFileSync(marker,'fixture',{flag:'wx'})
+      assert.equal((await channel()).channel,'github')
+      assert.equal(await p.evaluate(async()=>{
+        try{await window.__TAURI__.core.invoke('install_update',{version:'99.0.0'});return 'unexpected'}
+        catch(error){return String(error)}
+      }),'stale')
+      rmSync(marker)
+    }
+    console.log(layout,'update channel isolation passed')
     // Capture actual UI with synthetic data at a Store-compatible desktop size.
     if(layout==='store')await p.setViewportSize({width:1600,height:1000})
     await page('weekly')
@@ -273,6 +292,8 @@ async function exercise(dir,layout,dataRoot,reopen=false){
     assert.ok(!existsSync(join(dataRoot,'data/growth/coach.db')))
     await page('settings')
     await p.locator('.desktopCopy code').nth(1).waitFor()
+    if(storeTest)await p.locator('.desktopUpdate').getByText(/由 Microsoft Store 管理更新/).waitFor()
+    else assert.equal(await p.locator('.desktopUpdate').count(),0)
     assert.deepEqual(await p.locator('.desktopCopy code').allInnerTexts(),[app(dir),join(dataRoot,'data')])
     if(storeTest)assert.ok(existsSync(join(dataRoot,'data/ahp.db')),'Expected isolated package data')
     await p.getByRole('button',{name:'切换到浅色'}).click()

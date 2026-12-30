@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$ReuseNodeModules, [switch]$StageOnly)
+param([switch]$ReuseNodeModules, [switch]$StageOnly, [switch]$StoreAssetsOnly)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $prior = @($env:CARGO_HOME, $env:RUSTUP_HOME, $env:Path)
@@ -16,7 +16,7 @@ try {
         $env:Path = "$env:CARGO_HOME\bin;$env:Path"
     }
     if (-not (Get-Command cargo -ErrorAction Ignore)) { throw 'Install Rust MSVC and the Windows C++ build tools first.' }
-    if (-not $StageOnly -and (Get-Process -Name AHP -ErrorAction Ignore | Where-Object Path -eq "$root\AHP.exe")) {
+    if (-not $StageOnly -and -not $StoreAssetsOnly -and (Get-Process -Name AHP -ErrorAction Ignore | Where-Object Path -eq "$root\AHP.exe")) {
         throw 'Close the AHP window in this checkout before rebuilding.'
     }
     foreach ($dir in @('extension','desktop')) {
@@ -29,10 +29,11 @@ try {
     Invoke-AhpBuildStep '.\node_modules\.bin\vite.cmd' @('build','--config','vite.desktop.mjs')
     Set-Location -LiteralPath $PSScriptRoot
     Invoke-AhpBuildStep '.\node_modules\.bin\tauri.cmd' @('icon','mark.svg','--output','src-tauri/icons')
+    if ($StoreAssetsOnly) { return }
     $prepare = @('run','--no-project','--python','3.13','python','-B','prepare.py')
     if ($StageOnly) { $prepare += '--stage-only' }
     Invoke-AhpBuildStep 'uv' $prepare
-    Invoke-AhpBuildStep '.\node_modules\.bin\tauri.cmd' @('build','--bundles','nsis','--ci','--','--locked')
+    Invoke-AhpBuildStep '.\node_modules\.bin\tauri.cmd' @('build','--bundles','nsis','--config','src-tauri/updater.json','--features','standalone-updater','--ci','--','--locked')
     $version = (Get-Content -Raw -LiteralPath 'src-tauri\tauri.conf.json' | ConvertFrom-Json).version
     $setup = 'AHP_{0}_x64-setup.exe' -f $version
     Copy-Item -LiteralPath "src-tauri\target\release\bundle\nsis\$setup" -Destination "dist\$setup" -Force

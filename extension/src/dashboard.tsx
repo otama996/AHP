@@ -6,6 +6,7 @@ import {ModelReport} from './ModelReport'
 import {ContextCenter} from './ContextCenter'
 import {ReportSettings} from './ReportSettings'
 import {desktop,desktopRequest} from './desktop'
+import {DesktopUpdate} from './DesktopUpdate'
 import {Period} from './Weekly'
 import {useEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -174,6 +175,7 @@ function Dashboard(){
     </div></header>
     <main className="core" data-home={page==='score'}>
       <div className="intro"><h1 id="pageTitle" tabIndex={-1}>{pages[page]}</h1><em>{page==='leaderboard'?tr('自愿参榜','Opt-in sharing'):tr('本机存储','Local storage')}</em></div>
+      {desktop&&<DesktopUpdate settings={page==='settings'}/>}
       {page==='leaderboard'&&<nav className="boardTabs" aria-label={tr('切换榜单','Choose leaderboard')}>
         <a href="#leaderboard" aria-current={!modelBoard?'page':undefined}>{tr('个人榜','Personal scores')}</a>
         <a href="#model-board" aria-current={modelBoard?'page':undefined}>{tr('模型榜','Model rankings')}</a>

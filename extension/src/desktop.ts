@@ -8,6 +8,11 @@ function invoke<T>(command:string,args?:Record<string,unknown>){
 
 export const exportIdentity=(name:string,text:string)=>invoke<boolean>('export_identity',{name,text})
 export const projectFolder=()=>invoke<string>('project_folder')
+export type Distribution={channel:'store'|'local'|'github',version:string}
+export type Upgrade={version:string,notes:string}
+export const distribution=()=>invoke<Distribution>('update_channel')
+export const checkUpdate=()=>invoke<Upgrade|null>('check_update')
+export const installUpdate=(version:string)=>invoke<void>('install_update',{version})
 export const chooseExports=()=>invoke<string[]>('choose_exports')
 export const exportReport=(monthly:boolean,start:string,text:string)=>
   invoke<boolean>('export_report',{monthly,start,text})
